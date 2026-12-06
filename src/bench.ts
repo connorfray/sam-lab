@@ -1,0 +1,118 @@
+// npm run bench                        run every provider that can run
+// npm run bench -- --provider local    run one provider
+//
+// Writes results/raw/<provider>/<task>.json, results/results.json and
+// results/results.md, and refreshes the results block in README.md.
+
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { parseArgs } from "node:util";
+import { buildUserPrompt, SYSTEM_PROMPT } from "./prompt.ts";
+import { PROVIDER_SETTINGS, PROVIDERS } from "./providers/index.ts";
+import { renderMarkdown, summarise } from "./report.ts";
+import { extractAnswer, score } from "./scoring.ts";
+import type { Provider, ProviderRun, ResultsFile, Task, TaskResult } from "./types.ts";
+
+const RESULTS_JSON = "results/results.json";
+const RESULTS_MD = "results/results.md";
+const README = "README.md";
+const START = "<!-- results:start -->";
+const END = "<!-- results:end -->";
+
+async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderRun> {
+  const rawDir = `results/raw/${provider.id}`;
+  rmSync(rawDir, { recursive: true, force: true });
+  mkdirSync(rawDir, { recursive: true });
+
+  if (provider.warmUp) {
+    process.stdout.write(`[${provider.id}] warming up ${provider.model} (not timed)...\n`);
+    await provider.warmUp();
+  }
+
+  const startedAt = new Date().toISOString();
+  const results: TaskResult[] = [];
+  for (const task of tasks) {
+    const t0 = performance.now();
+    let result: TaskResult;
+    try {
+      const completion = await provider.complete(SYSTEM_PROMPT, buildUserPrompt(task));
+      const seconds = (performance.now() - t0) / 1000;
+      const answer = extractAnswer(completion.text);
+      const verdict = score(task.answerType, task.expected, answer);
+      result = {
+        taskId: task.id, category: task.category, expected: task.expected, answer,
+        correct: verdict.correct, reason: verdict.reason, seconds,
+        inputTokens: completion.inputTokens, outputTokens: completion.outputTokens,
+        costUsd: provider.cost(completion.inputTokens, completion.outputTokens),
+      };
+      writeFileSync(`${rawDir}/${task.id}.json`, JSON.stringify({ taskId: task.id, model: provider.model, seconds, response: completion.raw }, null, 2) + "\n");
+    } catch (err) {
+      // A failed call counts as an incorrect answer. It is never dropped.
+      const message = err instanceof Error ? err.message : String(err);
+      result = {
+        taskId: task.id, category: task.category, expected: task.expected, answer: null,
+        correct: false, reason: "provider error", seconds: (performance.now() - t0) / 1000,
+        inputTokens: 0, outputTokens: 0, costUsd: provider.cost(0, 0), error: message,
+      };
+      writeFileSync(`${rawDir}/${task.id}.json`, JSON.stringify({ taskId: task.id, model: provider.model, error: message }, null, 2) + "\n");
+    }
+    results.push(result);
+    process.stdout.write(
+      `[${provider.id}] ${task.id} ${result.correct ? "correct" : "WRONG  "} ${result.seconds.toFixed(1)}s ` +
+        `answer=${JSON.stringify(result.answer)} expected=${JSON.stringify(task.expected)}${result.error ? ` error=${result.error}` : ""}\n`,
+    );
+  }
+  return {
+    provider: provider.id, model: provider.model, hardware: provider.hardware,
+    startedAt, finishedAt: new Date().toISOString(),
+    settings: PROVIDER_SETTINGS[provider.id] ?? {}, tasks: results,
+  };
+}
+
+async function main(): Promise<void> {
+  const { values } = parseArgs({ options: { provider: { type: "string", multiple: true } } });
+  const tasks = JSON.parse(readFileSync("data/tasks.json", "utf8")) as Task[];
+
+  const wanted = values.provider;
+  if (wanted) {
+    for (const id of wanted) {
+      if (!PROVIDERS.some((p) => p.id === id)) throw new Error(`Unknown provider "${id}". Known: ${PROVIDERS.map((p) => p.id).join(", ")}`);
+    }
+  }
+  const selected = wanted ? PROVIDERS.filter((p) => wanted.includes(p.id)) : PROVIDERS;
+
+  mkdirSync("results", { recursive: true });
+  // Keep earlier runs from providers that are not being rerun now.
+  const results: ResultsFile = existsSync(RESULTS_JSON)
+    ? (JSON.parse(readFileSync(RESULTS_JSON, "utf8")) as ResultsFile)
+    : { taskCount: tasks.length, runs: {} };
+  results.taskCount = tasks.length;
+
+  let failed = false;
+  for (const provider of selected) {
+    const reason = provider.unavailableReason();
+    if (reason) {
+      console.log(`[${provider.id}] skipped: ${reason}`);
+      // Asking for a provider by name and not getting it is an error.
+      if (wanted) failed = true;
+      continue;
+    }
+    const run = await runProvider(provider, tasks);
+    results.runs[provider.id] = run;
+    const s = summarise(run);
+    console.log(`[${provider.id}] ${s.correct} of ${s.total} correct, ${s.totalSeconds.toFixed(1)}s total, ${s.errors} errors`);
+  }
+
+  writeFileSync(RESULTS_JSON, JSON.stringify(results, null, 2) + "\n");
+  const markdown = renderMarkdown(results, tasks, PROVIDERS);
+  writeFileSync(RESULTS_MD, `# Results\n\nGenerated by \`npm run bench\`. Do not edit by hand.\n\n${markdown}`);
+  if (existsSync(README)) {
+    const readme = readFileSync(README, "utf8");
+    const a = readme.indexOf(START);
+    const b = readme.indexOf(END);
+    if (a !== -1 && b > a) writeFileSync(README, `${readme.slice(0, a + START.length)}\n\n${markdown}\n${readme.slice(b)}`);
+  }
+  console.log(`Wrote ${RESULTS_JSON} and ${RESULTS_MD}`);
+  if (failed) process.exitCode = 1;
+}
+
+await main();

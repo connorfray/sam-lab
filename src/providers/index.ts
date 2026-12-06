@@ -1,0 +1,13 @@
+// Provider registry. To add a provider, write a file that exports a Provider
+// and list it here. Each one runs on its own with: npm run bench -- --provider <id>
+
+import type { Provider } from "../types.ts";
+import { anthropicProvider, CLAUDE_EFFORT, CLAUDE_MAX_TOKENS } from "./anthropic.ts";
+import { LOCAL_OPTIONS, ollamaProvider } from "./ollama.ts";
+
+export const PROVIDERS: Provider[] = [ollamaProvider, anthropicProvider];
+
+export const PROVIDER_SETTINGS: Record<string, Record<string, unknown>> = {
+  local: { ...LOCAL_OPTIONS, thinking: "model default" },
+  claude: { effort: CLAUDE_EFFORT, max_tokens: CLAUDE_MAX_TOKENS, thinking: "adaptive (always on for this model)" },
+};
