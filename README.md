@@ -16,7 +16,39 @@ The block below is rewritten by `npm run bench` each time it runs.
 
 <!-- results:start -->
 
-No run yet.
+### Summary
+
+| Provider | Model | Correct | Accuracy | Median s/task | Total s | Input tokens | Output tokens | API cost |
+|---|---|---|---|---|---|---|---|---|
+| local | huihui_ai/gpt-oss-abliterated:20b | 13 of 20 | 65% | 5.7 | 440.5 | 65532 | 43600 | $0.00 |
+| claude | claude-opus-5-5 | pending (not run yet) | | | | | | |
+
+### Per task
+
+| Task | CUAD label | local answer | local ok | local s |
+|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | 30.7 |
+| t02-renewal_term | successive 1 year | 1 year | yes | 3.8 |
+| t03-renewal_term | successive 10 years | 10 years | yes | 5.3 |
+| t04-renewal_term | (not present) | (no parseable answer) | NO | 142.0 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 3.1 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.3 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 |
+| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | 5.3 |
+| t09-governing_law | Nevada | Nevada | yes | 1.7 |
+| t10-governing_law | Maryland | Maryland | yes | 1.9 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | 2.7 |
+| t12-governing_law | (not present) | Florida | NO | 9.3 |
+| t13-cap_on_liability | Yes | No | NO | 15.6 |
+| t14-cap_on_liability | Yes | Yes | yes | 16.6 |
+| t15-cap_on_liability | No | Yes | NO | 12.3 |
+| t16-cap_on_liability | No | (no parseable answer) | NO | 155.8 |
+| t17-termination_for_convenience | Yes | Yes | yes | 2.9 |
+| t18-termination_for_convenience | Yes | Yes | yes | 6.2 |
+| t19-termination_for_convenience | No | Yes | NO | 9.5 |
+| t20-termination_for_convenience | No | No | yes | 10.7 |
+
+Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-06T20:17:54.071Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
 
 <!-- results:end -->
 
@@ -78,15 +110,29 @@ This rule was written and tested before any model output was looked at. The code
 
 - **Parsing.** The answer is the `answer` string in the first valid JSON object in the reply. If there is none, the task is wrong.
 - **Errors.** If the call fails, times out, or the prompt does not fit the context window, the task is wrong. Failed tasks are never dropped.
+- **Time limit.** A task with no finished answer after 300 seconds is stopped and marked wrong. See [Discarded attempts](#discarded-attempts) for how this limit came about.
 - **Yes/No tasks** (cap on liability, termination for convenience). Correct only if the answer is Yes or No and matches the CUAD label.
 - **Not present.** When CUAD has no label for the clause, the answer is correct only if it is `NOT_PRESENT` (also accepted: "not present", "none", "n/a"). When CUAD has a label, a not-present answer is wrong.
 - **Durations** (renewal term, notice period). The first number and unit in the answer must equal the label's. Years count as 12 months and weeks as 7 days, so "12 months" matches "1 year". Days and months are never converted into each other, so "3 months" does not match "90 days". The word "successive" in a label is ignored.
 - **Governing law.** Names are compared after lower-casing, removing punctuation, dropping lead-ins such as "State of" or "Province of", and keeping only the part before the first comma. So "State of Nevada" matches "Nevada" and "Ontario" matches "Ontario, Canada". A wider or different place is wrong ("Canada" does not match "Ontario, Canada").
 
+### Discarded attempts
+
+The results above come from one complete run with the final code, on mains power, started 2026-12-06 20:17 UTC. Two earlier attempts were thrown away whole, and they are described here so nothing is hidden.
+
+1. **First attempt.** The harness had no deliberate time limit. Four tasks died after about 300 seconds with a bare network error from Node's built-in 5 minute timeout. A check showed the model was still running, stuck repeating one sentence in its reasoning. The harness was changed to stream the reply and to apply the same 300 second limit on purpose, with a clear error message. The scoring of answers did not change.
+2. **Second attempt.** The laptop was on battery and went to sleep at critical charge in the middle of a task (confirmed in the Windows event log), which spoiled the timings. Tasks also ran about three times slower on battery.
+
+Both discarded attempts scored 13 of 20, the same total as the final run, but not always on the same tasks. Tasks t12, t13, t15 and t16 changed between a wrong answer and no answer across attempts. So the fixed seed and temperature 0 did not make runs fully repeatable on this setup.
+
+### What the no-answer failures are
+
+In the final run, two tasks (t04 and t16) show "(no parseable answer)". In both, the model looped in its reasoning, repeating the same text, until it filled the 16,384 token context window and stopped without writing an answer. Both are tasks where the correct answer is "not present" or "No". They count as wrong. The raw files in `results/raw/local/` show the loops.
+
 ### Measurements
 
 - **Seconds** are wall-clock time for the single API call, measured by the harness. For the local model, one untimed warm-up call is made first so model load time is not counted.
-- **Tokens** are what each API reports. Output tokens include the model's reasoning tokens for both providers.
+- **Tokens** are what each API reports. Output tokens include the model's reasoning tokens for both providers. A task that hits the time limit is recorded with zero tokens because Ollama only reports counts when a reply finishes. No task hit the limit in the final run.
 - **Cost.** For Claude, tokens times the published list price (see [Cost](#cost)). For the local model, API cost is zero. Hardware, electricity and setup time are not zero and are not measured here.
 
 ### Settings
@@ -98,6 +144,7 @@ This rule was written and tested before any model output was looked at. The code
 | Context window | 16,384 tokens (`num_ctx`) | model default |
 | Sampling | temperature 0, seed 7 | not settable on this model |
 | Reasoning | model default thinking level | adaptive thinking, `medium` effort |
+| Time limit per task | 300 seconds | SDK default (10 minutes) |
 
 ## Hardware
 
@@ -114,25 +161,34 @@ Claude prices come from the published Anthropic pricing page, checked on 2026-12
 | `claude-haiku-5-5` (prompts up to 100,000 tokens) | $0.10 | $0.50 |
 | `claude-fable-5-2` | $8 | $40 |
 
-ESTIMATE_PLACEHOLDER
+**Estimate for the pending 20-task Claude run on `claude-opus-5-5`: about $0.50 to $1.00.** This is an estimate, not a measurement.
+
+- Input: the 20 prompts total about 310,000 characters. At roughly 3 to 3.5 characters per token for this kind of text, that is about 90,000 to 105,000 input tokens, or $0.36 to $0.42.
+- Output: a short JSON answer plus the model's reasoning, assumed at 300 to 1,500 tokens per task, so 6,000 to 30,000 output tokens, or $0.12 to $0.60.
+- Hard ceiling: each call is capped at 8,000 output tokens, so the run cannot cost more than about $3.65 even if every reply hits the cap.
+
+The same run would cost about half that on `claude-sonnet-5-5` and a few cents on `claude-haiku-5-5`. The real figure will be in the results table after the run, computed from the token counts the API returns.
 
 ## Limits
 
 Read the numbers with these in mind.
 
 - **Small sample.** 20 tasks. One task is 5 percentage points. Differences of two or three tasks are not meaningful.
-- **Single run.** Each task was run once per model. There is no measure of run-to-run variation.
+- **Single run.** Each task was run once per model in the published run. There is no proper measure of run-to-run variation, and the discarded attempts show that some exists.
+- **Mains power matters.** Local timings are from the laptop on mains power. On battery the same tasks took about three times as long.
 - **One local model.** The local result says something about one 20B model on one laptop, not about local models in general.
 - **Modified local model.** The local model is a community-modified ("abliterated") build of gpt-oss 20b from the public Ollama library, not the stock release. Its accuracy may differ from the stock model. See [Open choices](#open-choices).
 - **Short contracts only.** Contracts over 30,000 characters were excluded so they fit the local context window. Long contracts are harder and are where a large context window matters most, so this sample probably flatters the local model.
 - **Labels are not perfect.** CUAD labels are treated as the truth. Where a label is arguable, a model can be marked wrong for a defensible answer. No label was changed after seeing outputs.
 - **Strict marking.** Some reasonable answers are marked wrong by the rule (for example "3 months" against a "90 days" label). The rule was fixed in advance and applies to every model equally.
+- **Temperature 0 on the local model.** See [Open choices](#open-choices). The two local no-answer failures may be an effect of this setting, not of the model's ability to read contracts.
 - **Speed is not like for like.** One side is a laptop GPU, the other is a network call to a data centre.
 - **Old public contracts.** The contracts are public EDGAR filings, so any model may have seen them in training.
 
 ## Open choices
 
 - **Stock local model.** The local half used `huihui_ai/gpt-oss-abliterated:20b` because it was already installed and no new model was to be downloaded for this build. A cleaner comparison would rerun on the stock, unmodified `gpt-oss:20b`: `ollama pull gpt-oss:20b`, then `$env:LOCAL_MODEL = "gpt-oss:20b"; npm run bench -- --provider local`. That replaces the local results. Whether to do this is the owner's call.
+- **Local temperature.** The local run used temperature 0 for repeatability. That choice was made before the run. It may hurt this model: both no-answer failures in the results are the model looping in its reasoning, which is a known risk of temperature 0. As a single unscored check, one of those tasks (t16) was retried once at the model's own default temperature, and it finished with the answer that matches the label. That is one try on one task, not a result. To rerun the whole local half at the model's default temperature: `$env:LOCAL_TEMPERATURE = "default"; npm run bench -- --provider local`. That replaces the local results, and the README should then say which setting was used and why it changed.
 - **Claude model.** The default is `claude-opus-5-5`. A cheaper model can be set with `CLAUDE_MODEL`.
 
 ## Assumptions made while building

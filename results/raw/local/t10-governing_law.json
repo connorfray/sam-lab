@@ -1,0 +1,23 @@
+{
+  "taskId": "t10-governing_law",
+  "model": "huihui_ai/gpt-oss-abliterated:20b",
+  "seconds": 1.8705615999999863,
+  "response": {
+    "model": "huihui_ai/gpt-oss-abliterated:20b",
+    "created_at": "2026-12-06T20:21:12.9176868Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"answer\":\"Maryland\",\"quote\":\"This Agreement shall be construed and governed in accordance with the laws of the State of Maryland regardless of the place or places of its physical execution and performance.\"}",
+      "thinking": "We need to find which state's or country's law governs interpretation of this contract. The contract says: \"This Agreement shall be construed and governed in accordance with the laws of the State of Maryland regardless of the place or places of its physical execution and performance.\" That is in section 7.4. So answer: \"Maryland\". Provide JSON with answer and quote. The quote should be the shortest passage that supports answer. The passage: \"This Agreement shall be construed and governed in accordance with the laws of the State of Maryland regardless of the place or places of its physical execution and performance.\" So quote that. Provide JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1868808700,
+    "load_duration": 7085600,
+    "prompt_eval_count": 4564,
+    "prompt_eval_cached_count": 4559,
+    "prompt_eval_duration": 27905000,
+    "eval_count": 174,
+    "eval_duration": 1719916000
+  }
+}
