@@ -6,7 +6,7 @@ The questions are the ones a sourcing or contracts manager asks first: what is t
 
 It has two runs. Run 1 scores the answer only. Run 2 also makes the model back each answer with a word for word quote from the contract, and the harness checks that the quote is really there.
 
-**Status: Run 1 has been run on the local model. Run 2 is built and its rule is written down, but it has not been run yet. The Claude half of both runs is built but has not been run. See [Claude results pending](#claude-results-pending).**
+**Status: both runs have been run on the local model. The Claude half of both runs is built but has not been run. See [Claude results pending](#claude-results-pending).**
 
 ## Where this fits
 
@@ -86,9 +86,53 @@ The block below is rewritten by `npm run bench -- --run evidence` each time it r
 
 <!-- evidence:start -->
 
-Not run yet on any model.
+### Summary
+
+| Provider | Model | Correct | Supported | Unsupported claims | Median s/task | Total s | Input tokens | Output tokens | API cost |
+|---|---|---|---|---|---|---|---|---|---|
+| local | huihui_ai/gpt-oss-abliterated:20b | 16 of 20 | 16 of 20 | 0 | 6.7 | 470.7 | 67012 | 35786 | $0.00 |
+| claude | claude-opus-5-5 | pending (not run yet) | | | | | | | |
+
+### Per task: local
+
+| Task | CUAD label | Answer | Correct | Quote | Supported | Seconds |
+|---|---|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 86.9 |
+| t02-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 6.5 |
+| t03-renewal_term | successive 10 years | 10 years | yes | found in text | yes | 6.9 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | not needed | yes | 5.5 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 5.5 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 5.2 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 3.0 |
+| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | found in text | NO | 9.5 |
+| t09-governing_law | Nevada | Nevada | yes | found in text | yes | 5.0 |
+| t10-governing_law | Maryland | Maryland | yes | found in text | yes | 2.9 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | found in text | yes | 6.4 |
+| t12-governing_law | (not present) | (no parseable answer) | NO | no answer | NO | 133.1 |
+| t13-cap_on_liability | Yes | (no parseable answer) | NO | no answer | NO | 109.3 |
+| t14-cap_on_liability | Yes | Yes | yes | found in text | yes | 23.2 |
+| t15-cap_on_liability | No | No | yes | not needed | yes | 26.5 |
+| t16-cap_on_liability | No | No | yes | not needed | yes | 8.9 |
+| t17-termination_for_convenience | Yes | Yes | yes | found in text | yes | 3.9 |
+| t18-termination_for_convenience | Yes | Yes | yes | found in text | yes | 9.1 |
+| t19-termination_for_convenience | No | Yes | NO | found in text | NO | 8.9 |
+| t20-termination_for_convenience | No | No | yes | not needed | yes | 4.8 |
+
+Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T00:58:58.345Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
 
 <!-- evidence:end -->
+
+### What Run 2 shows, and what it does not
+
+On the local model, one run on mains power, started 2026-12-07 00:58 UTC:
+
+- **Correct: 16 of 20. Supported: 16 of 20. Unsupported claims: 0.**
+- Every time the model claimed a clause was in the contract (14 answers), its quote was found word for word in the contract text. It did not invent or paraphrase a quote once.
+- A real quote did not make the answer right. On t08 and t19 the model quoted real contract text and still gave an answer that disagrees with the CUAD label. The quote check passes those quotes. It is the label that marks them wrong. So a quote check catches made-up evidence, not misread evidence, and a person still has to read the quoted passage.
+- Two tasks (t12 and t13) got no answer. As in Run 1, the model looped in its reasoning until the 16,384 token context window was full. They count as wrong. Neither hit the 300 second limit.
+- All four of the no-clause answers the model gave (t04, t15, t16, t20) were correct.
+
+Do not read 16 against Run 1's 13 as proof that asking for a quote makes this model more accurate. It is one run of 20 tasks, and the [discarded attempts](#discarded-attempts) show that this setup changes which tasks fail from one run to the next with no change to the prompt. In Run 2 the tasks t04, t15 and t16 came out right where Run 1 had them wrong, while t12 and t13 went from a wrong answer to no answer. Repeated runs would be needed to say whether the difference is real.
 
 Raw model outputs for Run 2 are in [results/evidence/raw/](results/evidence/raw/), and the full numbers, including each quote, are in [results/evidence/results.json](results/evidence/results.json).
 
@@ -157,7 +201,7 @@ This rule was written and tested before any model output was looked at. The code
 
 ### Discarded attempts
 
-The results above come from one complete run with the final code, on mains power, started 2026-12-06 20:17 UTC. Two earlier attempts were thrown away whole, and they are described here so nothing is hidden.
+The Run 1 results come from one complete run with the final code, on mains power, started 2026-12-06 20:17 UTC. Two earlier attempts were thrown away whole, and they are described here so nothing is hidden.
 
 1. **First attempt.** The harness had no deliberate time limit. Four tasks died after about 300 seconds with a bare network error from Node's built-in 5 minute timeout. A check showed the model was still running, stuck repeating one sentence in its reasoning. The harness was changed to stream the reply and to apply the same 300 second limit on purpose, with a clear error message. The scoring of answers did not change.
 2. **Second attempt.** The laptop was on battery and went to sleep at critical charge in the middle of a task (confirmed in the Windows event log), which spoiled the timings. Tasks also ran about three times slower on battery.
@@ -166,7 +210,7 @@ Both discarded attempts scored 13 of 20, the same total as the final run, but no
 
 ### What the no-answer failures are
 
-In the final run, two tasks (t04 and t16) show "(no parseable answer)". In both, the model looped in its reasoning, repeating the same text, until it filled the 16,384 token context window and stopped without writing an answer. Both are tasks where the correct answer is "not present" or "No". They count as wrong. The raw files in `results/raw/local/` show the loops.
+In Run 1, two tasks (t04 and t16) show "(no parseable answer)". In both, the model looped in its reasoning, repeating the same text, until it filled the 16,384 token context window and stopped without writing an answer. Both are tasks where the correct answer is "not present" or "No". They count as wrong. The raw files in `results/raw/local/` show the loops.
 
 ### Measurements
 
@@ -214,12 +258,13 @@ The same runs would cost about half that on `claude-sonnet-5-5` and a few cents 
 Read the numbers with these in mind.
 
 - **Small sample.** 20 tasks. One task is 5 percentage points. Differences of two or three tasks are not meaningful.
-- **Single run.** Each task was run once per model in the published run. There is no proper measure of run-to-run variation, and the discarded attempts show that some exists.
+- **Single run.** Each task was run once per model in each published run. Run 1 and Run 2 are one run each. There is no proper measure of run-to-run variation, and the discarded attempts show that some exists.
 - **Mains power matters.** Local timings are from the laptop on mains power. On battery the same tasks took about three times as long.
 - **One local model.** The local result says something about one 20B model on one laptop, not about local models in general.
 - **Modified local model.** The local model is a community-modified ("abliterated") build of gpt-oss 20b from the public Ollama library, not the stock release. Its accuracy may differ from the stock model. See [Open choices](#open-choices).
 - **Short contracts only.** Contracts over 30,000 characters were excluded so they fit the local context window. Long contracts are harder and are where a large context window matters most, so this sample probably flatters the local model.
 - **Labels are not perfect.** CUAD labels are treated as the truth. Where a label is arguable, a model can be marked wrong for a defensible answer. No label was changed after seeing outputs.
+- **The quote check is narrow.** Run 2 checks that a quote is in the contract. It does not check that the quote supports the answer, and it does not check a no-clause answer at all, because there is nothing to quote for a missing clause. A model that wrongly says "not present" is caught only by the label.
 - **Strict marking.** Some reasonable answers are marked wrong by the rule (for example "3 months" against a "90 days" label). The rule was fixed in advance and applies to every model equally.
 - **Temperature 0 on the local model.** See [Open choices](#open-choices). The two local no-answer failures may be an effect of this setting, not of the model's ability to read contracts.
 - **Speed is not like for like.** One side is a laptop GPU, the other is a network call to a data centre.
