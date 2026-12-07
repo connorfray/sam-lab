@@ -6,7 +6,26 @@ The questions are the ones a sourcing or contracts manager asks first: what is t
 
 It has two runs. Run 1 scores the answer only. Run 2 also makes the model back each answer with a word for word quote from the contract, and the harness checks that the quote is really there.
 
-**Status: both runs have been run on the local model. The Claude half of both runs is built but has not been run. See [Claude results pending](#claude-results-pending).**
+**Status: both runs have been run once on the stock local model `gpt-oss:20b` and once on Claude (`claude-opus-5-5`), on 2026-12-07. The local model was also run once more at its default temperature as a separate, labelled comparison.**
+
+## What the results show
+
+One run of each kind per model, 20 tasks, short contracts only. Read this with the [limits](#limits) in mind: one task is 5 percentage points, and a difference of two or three tasks is not meaningful, let alone one.
+
+- **Local, `gpt-oss:20b` on the laptop:** Run 1 18 of 20 correct. Run 2 18 of 20 correct, 18 supported, 0 unsupported claims, median 3.3 seconds per task.
+- **Claude, `claude-opus-5-5`:** Run 1 17 of 20 correct. Run 2 18 of 20 correct, 18 supported, 0 unsupported claims, median 1.4 seconds per task, $0.96 for both runs.
+
+These figures repeat the tables below, which the bench writes and which are the record.
+
+- **In Run 2 the two models gave the same answer on all 20 tasks.** Both were marked wrong on the same two, t13 and t19. On the 13 tasks where the contract has the clause, both got 12. On the 7 tasks where it does not, both got 6.
+- **Every claim of a clause came with a quote that was found word for word in the contract**, for both models. Neither had an unsupported claim.
+- **The local model gave an answer on every task in all four of its runs.** The looping in its reasoning that cost the earlier local model two tasks in each of its runs did not happen once.
+- **In Run 1 the two models differ on one task.** Claude said the renewal term on t01 was not present. The local model found it. In Run 2 Claude found it too.
+- **Both shared misses are on yes or no questions where the CUAD label can be argued.** See [the two shared misses](#the-two-shared-misses). No label was changed.
+
+The first local results, from a community-modified build of the same model, suggested a pattern: the local model finds clauses that exist but reports clauses that do not. **That pattern does not hold for the stock model on this sample.** It did hold for the modified build: in its Run 1 it reported a clause on four of the seven tasks that have none (a 120 day notice period, Florida law, a liability cap and a right to terminate) and gave no answer on two more. The stock model's one wrong answer on a no-clause task (t19) is shared with Claude, with the same quote. See [Earlier local model](#earlier-local-model).
+
+What this does not show: that this local model is as good as Claude at contract review in general. It shows that on 20 short contracts and five common questions, one run each, the two gave nearly the same answers. Long contracts, other clause types and repeated runs are untested. A plan for repeated runs and other local models is in [docs/model-shortlist-plan.md](docs/model-shortlist-plan.md).
 
 ## Where this fits
 
@@ -153,15 +172,22 @@ Run details for claude: claude-opus-5-5 on Anthropic API (cloud), started 2026-1
 
 ### What Run 2 shows, and what it does not
 
-On the local model, one run on mains power, started 2026-12-07 00:58 UTC:
+One run per model. The local run was on mains power, started 2026-12-07 15:32 UTC. The Claude run started 2026-12-07 15:02 UTC.
 
-- **Correct: 16 of 20. Supported: 16 of 20. Unsupported claims: 0.**
-- Every time the model claimed a clause was in the contract (14 answers), its quote was found word for word in the contract text. It did not invent or paraphrase a quote once.
-- A real quote did not make the answer right. On t08 and t19 the model quoted real contract text and still gave an answer that disagrees with the CUAD label. The quote check passes those quotes. It is the label that marks them wrong. So a quote check catches made-up evidence, not misread evidence, and a person still has to read the quoted passage.
-- Two tasks (t12 and t13) got no answer. As in Run 1, the model looped in its reasoning until the 16,384 token context window was full. They count as wrong. Neither hit the 300 second limit.
-- All four of the no-clause answers the model gave (t04, t15, t16, t20) were correct.
+- **Local: correct 18 of 20, supported 18 of 20, unsupported claims 0. Claude: the same three numbers.**
+- Every time either model claimed a clause was in the contract (13 answers each), its quote was found word for word in the contract text. Neither invented or paraphrased a quote.
+- A real quote did not make the answer right. On t19 both models quoted the same real clause and gave an answer that disagrees with the CUAD label. The quote check passes that quote. It is the label that marks it wrong. So a quote check catches made-up evidence, not misread evidence, and a person still has to read the quoted passage.
+- On t13 both models answered "No", meaning no cap on liability, which needs no quote. The label says Yes. A wrong no-clause answer is caught only by the label, never by the quote check.
+- The local model answered every task. Its slowest task took 16.1 seconds.
 
-Do not read 16 against Run 1's 13 as proof that asking for a quote makes this model more accurate. It is one run of 20 tasks, and the [discarded attempts](#discarded-attempts) show that this setup changes which tasks fail from one run to the next with no change to the prompt. In Run 2 the tasks t04, t15 and t16 came out right where Run 1 had them wrong, while t12 and t13 went from a wrong answer to no answer. Repeated runs would be needed to say whether the difference is real.
+Run 1 and Run 2 gave the same answers on the local model, task for task, so asking for a quote neither helped nor hurt it in these runs. For Claude, Run 2 fixed its one extra Run 1 miss (t01). One run each cannot say whether that is the quote requirement or ordinary run-to-run variation.
+
+### The two shared misses
+
+Both models were marked wrong on the same two tasks, in both runs. The labels were not changed, and the scores stand. They are described here so a reader can judge them.
+
+- **t13, cap on liability, label Yes, both models said No.** The passage CUAD highlights says neither party is liable for damages arising from suspending or ending its obligations because of force majeure. The local model's recorded reasoning shows it looked for a cap on the amount of liability, or a time limit on claims, and found none. Claude's reasoning is not visible in its output, and it gave the same answer. Whether a force majeure exclusion is a "cap on liability" is a fair question.
+- **t19, termination for convenience, label No, both models said Yes.** Both quoted the same clause: the agreement is terminable without penalty on 60 days' written notice by a vote of the fund's trustees or shareholders, or on 90 days' written notice by the other party. That reads like a right to end the agreement without cause on notice. CUAD's label says otherwise.
 
 Raw model outputs for Run 2 are in [results/evidence/raw/](results/evidence/raw/), and the full numbers, including each quote, are in [results/evidence/results.json](results/evidence/results.json).
 
@@ -257,22 +283,30 @@ Run details for local: gpt-oss:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop 
 
 <!-- default-temperature-evidence:end -->
 
-## Claude results pending
+### What the default temperature runs show
 
-The Claude provider is in [src/providers/anthropic.ts](src/providers/anthropic.ts). It has been type-checked but **never called**, because no API key was set on the machine when this was built and the spend had not been approved. No Claude numbers appear anywhere in this repository until that run happens.
+One run of each kind at the default temperature (1 for this model, as `ollama show gpt-oss:20b` reports), started 2026-12-07 15:33 and 15:35 UTC on mains power:
 
-To run it:
+- **The answers were the same as at temperature 0 on every task in both runs**: 18 of 20 each time, wrong on t13 and t19, and in Run 2 18 supported with 0 unsupported claims.
+- **No task failed to finish at either setting.** The earlier concern, that temperature 0 might make the model loop in its reasoning, came from the modified build. It did not show up on the stock model in these runs.
+- Total time was lower at the default temperature (64.9 against 109.7 seconds in Run 1, 71.7 against 81.3 in Run 2). Most of the Run 1 gap is one task: at temperature 0, t13 took 47.7 seconds and 4,587 output tokens of reasoning before it answered.
+
+What this does not show: that the two settings are equivalent. At a temperature above 0 the model samples, so its answers can vary from run to run, and one run cannot show how much. Temperature 0 stays the headline setting because it is the more repeatable of the two.
+
+## Claude half
+
+The Claude provider is in [src/providers/anthropic.ts](src/providers/anthropic.ts). Both runs were made once on `claude-opus-5-5` at `medium` effort on 2026-12-07, after the owner approved the spend. The measured cost is in [Cost](#cost).
+
+To run it again:
 
 1. Set the key in the shell (the code reads `ANTHROPIC_API_KEY` from the environment and nowhere else):
    `$env:ANTHROPIC_API_KEY = "..."`
 2. Run 1: `npm run bench -- --provider claude`
 3. Run 2: `npm run bench -- --run evidence --provider claude`
 
-That adds the Claude rows to the tables above and leaves the local results as they are. Both runs use the same Claude provider code. Only the system prompt and the extra quote check differ.
+That replaces the Claude rows in the tables above and leaves the local results as they are. Both runs use the same Claude provider code. Only the system prompt and the extra quote check differ.
 
-Default model: `claude-opus-5-5` at `medium` effort. Set `CLAUDE_MODEL` to use another model. Prices for `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5` are in [src/pricing.ts](src/pricing.ts).
-
-Estimated cost of both Claude runs: see [Cost](#cost).
+Set `CLAUDE_MODEL` to use another model. Prices for `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5` are in [src/pricing.ts](src/pricing.ts).
 
 ## Method
 
@@ -322,31 +356,42 @@ This rule was written and tested before any model output was looked at. The code
 
 ### Discarded attempts
 
-The Run 1 results come from one complete run with the final code, on mains power, started 2026-12-06 20:17 UTC. Two earlier attempts were thrown away whole, and they are described here so nothing is hidden.
+The four published stock model runs (Run 1 and Run 2, each at temperature 0 and at the default temperature) were made one after another on 2026-12-07, with mains power checked every 20 seconds throughout. Power never dropped, and no stock model run was discarded.
+
+Two earlier attempts were thrown away whole. Both were on the earlier local model, before its Run 1 was published, and they are described here so nothing is hidden.
 
 1. **First attempt.** The harness had no deliberate time limit. Four tasks died after about 300 seconds with a bare network error from Node's built-in 5 minute timeout. A check showed the model was still running, stuck repeating one sentence in its reasoning. The harness was changed to stream the reply and to apply the same 300 second limit on purpose, with a clear error message. The scoring of answers did not change.
 2. **Second attempt.** The laptop was on battery and went to sleep at critical charge in the middle of a task (confirmed in the Windows event log), which spoiled the timings. Tasks also ran about three times slower on battery.
 
-Both discarded attempts scored 13 of 20, the same total as the final run, but not always on the same tasks. Tasks t12, t13, t15 and t16 changed between a wrong answer and no answer across attempts. So the fixed seed and temperature 0 did not make runs fully repeatable on this setup.
+Both discarded attempts scored 13 of 20, the same total as that model's published Run 1, but not always on the same tasks. Tasks t12, t13, t15 and t16 changed between a wrong answer and no answer across attempts. So the fixed seed and temperature 0 did not make runs fully repeatable on that setup. The stock model has not been repeated, so its run-to-run variation is not yet measured.
 
-### What the no-answer failures are
+### Earlier local model
 
-In Run 1, two tasks (t04 and t16) show "(no parseable answer)". In both, the model looped in its reasoning, repeating the same text, until it filled the 16,384 token context window and stopped without writing an answer. Both are tasks where the correct answer is "not present" or "No". They count as wrong. The raw files in `results/raw/local/` show the loops.
+The first published local results used `huihui_ai/gpt-oss-abliterated:20b`, a community-modified ("abliterated") build of gpt-oss 20b from the public Ollama library. It was used because it was already installed and no new model was to be downloaded at the time. The owner then decided that the public results should use the stock, unmodified `gpt-oss:20b`, which a reader can get from its publisher and reproduce, so the stock model's results replaced it as the headline.
+
+Its results, at temperature 0, seed 7, the same 16,384 token context window and 300 second limit, on mains power:
+
+- **Run 1 (started 2026-12-06 20:17 UTC): 13 of 20.** Wrong on t04 and t16 (no answer), t08 (120 days, where the contract has no renewal notice period), t12 (Florida, where the contract names no governing law), t13 (No, label Yes), t15 (Yes, label No) and t19 (Yes, label No).
+- **Run 2 (started 2026-12-07 00:58 UTC): 16 of 20, 16 supported, 0 unsupported claims.** Wrong on t08 (120 days, with a real quote from a termination for breach clause), t12 and t13 (no answer) and t19 (Yes, with a real quote).
+
+Each no-answer task was the model looping in its reasoning, repeating the same text, until it filled the 16,384 token context window and stopped without writing an answer. None hit the time limit. Its median time per task was 5.7 seconds in Run 1 and 6.7 in Run 2, against 2.8 and 3.3 for the stock model.
+
+So the stock model did better on this sample, and the gap is mostly on the seven tasks with no clause: the modified build got 1 of 7 right in Run 1 and 4 of 7 in Run 2, the stock model 6 of 7 in both. This is one run of each, and the modified build's answers changed from one run to the next, so the size of the gap is not measured. All of its results, raw outputs included, are kept unchanged in [results/earlier/gpt-oss-abliterated-20b/](results/earlier/gpt-oss-abliterated-20b/), and in the git history.
 
 ### Measurements
 
 - **Seconds** are wall-clock time for the single API call, measured by the harness. For the local model, one untimed warm-up call is made first so model load time is not counted.
-- **Tokens** are what each API reports. Output tokens include the model's reasoning tokens for both providers. A task that hits the time limit is recorded with zero tokens because Ollama only reports counts when a reply finishes. No task hit the limit in the final run.
+- **Tokens** are what each API reports. Output tokens include the model's reasoning tokens for both providers. A task that hits the time limit is recorded with zero tokens because Ollama only reports counts when a reply finishes. No task hit the limit in any published run.
 - **Cost.** For Claude, tokens times the published list price (see [Cost](#cost)). For the local model, API cost is zero. Hardware, electricity and setup time are not zero and are not measured here.
 
 ### Settings
 
-| | Local | Claude (pending) |
+| | Local | Claude |
 |---|---|---|
-| Model | `huihui_ai/gpt-oss-abliterated:20b` | `claude-opus-5-5` |
+| Model | `gpt-oss:20b` (stock, MXFP4 as shipped by Ollama) | `claude-opus-5-5` |
 | Where | Ollama on the laptop below | Anthropic API |
 | Context window | 16,384 tokens (`num_ctx`) | model default |
-| Sampling | temperature 0, seed 7 | not settable on this model |
+| Sampling | headline: temperature 0, seed 7. Second comparison: model default temperature (1), seed 7 | not settable on this model |
 | Reasoning | model default thinking level | adaptive thinking, `medium` effort |
 | Time limit per task | 300 seconds | SDK default (10 minutes) |
 
@@ -365,37 +410,45 @@ Claude prices come from the published Anthropic pricing page, checked on 2026-12
 | `claude-haiku-5-5` (prompts up to 100,000 tokens) | $0.10 | $0.50 |
 | `claude-fable-5-2` | $8 | $40 |
 
-**Estimate for the two pending Claude runs together on `claude-opus-5-5`: about $1.00 to $2.00, or $0.50 to $1.00 for each run.** This is an estimate, not a measurement. The figures below are for one run of 20 tasks.
+**Measured cost of the two Claude runs on `claude-opus-5-5`: $0.96 together**, computed from the token counts the API returned, at the list prices above.
 
-- Input: the 20 prompts total about 310,000 characters. At roughly 3 to 3.5 characters per token for this kind of text, that is about 90,000 to 105,000 input tokens, or $0.36 to $0.42.
-- Output: a short JSON answer plus the model's reasoning, assumed at 300 to 1,500 tokens per task, so 6,000 to 30,000 output tokens, or $0.12 to $0.60.
-- Hard ceiling: each call is capped at 8,000 output tokens, so one run cannot cost more than about $3.65 even if every reply hits the cap, and both runs together cannot cost more than about $7.30.
-- Run 2 sends the same contracts with a system prompt about 60 tokens longer and asks for a slightly longer quote. That adds well under a cent per task, so the same range is used for both runs.
+Run 1 used 105,217 input and 2,498 output tokens ($0.47). Run 2 used 107,417 input and 3,029 output tokens ($0.49). The exact figures are in the bench-written results tables above. This is list price for the API calls only. It does not include any account level discounts or taxes.
 
-The same runs would cost about half that on `claude-sonnet-5-5` and a few cents on `claude-haiku-5-5`. The real figure will be in the results table after the run, computed from the token counts the API returns.
+Before the runs, the estimate was $1.00 to $2.00 for both, with a hard ceiling of about $7.30 because each call is capped at 8,000 output tokens. The measured cost came in just under the low end. Input was at the top of the estimated range (about 90,000 to 105,000 tokens per run), and output was far below it (300 to 1,500 tokens per task assumed, about 125 to 150 per task measured), because the model's reasoning on these questions was short.
+
+The same runs would cost about half as much on `claude-sonnet-5-5` and a few cents on `claude-haiku-5-5`. Those have not been run.
+
+The local runs have no API cost. Hardware, electricity and setup time are not zero and are not measured here.
 
 ## Limits
 
 Read the numbers with these in mind.
 
 - **Small sample.** 20 tasks. One task is 5 percentage points. Differences of two or three tasks are not meaningful.
-- **Single run.** Each task was run once per model in each published run. Run 1 and Run 2 are one run each. There is no proper measure of run-to-run variation, and the discarded attempts show that some exists.
+- **Single run.** Each model was run once for each published run. There is no proper measure of run-to-run variation. The earlier local model's discarded attempts show that some exists even at temperature 0 with a fixed seed. The stock model gave the same answers in all four of its runs (two run kinds, two temperatures), which is encouraging but is not a repeat of the same run.
+- **Near the ceiling.** Both models scored 18 of 20 in Run 2 and missed the same two tasks, whose labels are arguable. This task set can show that a model is clearly weaker (as the earlier local model was), but it cannot show which of two strong models is better.
 - **Mains power matters.** Local timings are from the laptop on mains power. On battery the same tasks took about three times as long.
 - **One local model.** The local result says something about one 20B model on one laptop, not about local models in general. A plan to test other models that fit this laptop, under the same rules, is in [docs/model-shortlist-plan.md](docs/model-shortlist-plan.md). None of it has been run.
-- **Modified local model.** The local model is a community-modified ("abliterated") build of gpt-oss 20b from the public Ollama library, not the stock release. Its accuracy may differ from the stock model. See [Open choices](#open-choices).
 - **Short contracts only.** Contracts over 30,000 characters were excluded so they fit the local context window. Long contracts are harder and are where a large context window matters most, so this sample probably flatters the local model.
-- **Labels are not perfect.** CUAD labels are treated as the truth. Where a label is arguable, a model can be marked wrong for a defensible answer. No label was changed after seeing outputs.
+- **Labels are not perfect.** CUAD labels are treated as the truth. Where a label is arguable, a model can be marked wrong for a defensible answer. Both models' only Run 2 misses are on two such labels (see [the two shared misses](#the-two-shared-misses)). No label was changed after seeing outputs.
 - **The quote check is narrow.** Run 2 checks that a quote is in the contract. It does not check that the quote supports the answer, and it does not check a no-clause answer at all, because there is nothing to quote for a missing clause. A model that wrongly says "not present" is caught only by the label.
 - **Strict marking.** Some reasonable answers are marked wrong by the rule (for example "3 months" against a "90 days" label). The rule was fixed in advance and applies to every model equally.
-- **Temperature 0 on the local model.** See [Open choices](#open-choices). The two local no-answer failures may be an effect of this setting, not of the model's ability to read contracts.
+- **Temperature.** The local headline runs use temperature 0. One run of each kind at the model's default temperature gave the same answers (see [Second comparison](#second-comparison-local-model-at-its-default-temperature)), but one run at a sampling temperature says little about how much it varies.
 - **Speed is not like for like.** One side is a laptop GPU, the other is a network call to a data centre.
 - **Old public contracts.** The contracts are public EDGAR filings, so any model may have seen them in training.
 
-## Open choices
+## Decisions and open choices
 
-- **Stock local model.** The local half used `huihui_ai/gpt-oss-abliterated:20b` because it was already installed and no new model was to be downloaded for this build. The owner has decided to rerun both runs on the stock, unmodified `gpt-oss:20b` and to make those the headline local results. The code default is now `gpt-oss:20b`. Until those runs are in, the tables above still show the modified model.
-- **Local temperature.** The local run used temperature 0 for repeatability. That choice was made before the run. It may hurt this model: both no-answer failures in the results are the model looping in its reasoning, which is a known risk of temperature 0. As a single unscored check, one of those tasks (t16) was retried once at the model's own default temperature, and it finished with the answer that matches the label. That is one try on one task, not a result. The owner has decided to keep temperature 0 as the headline and to add one labelled run of each kind at the default temperature. See [Second comparison](#second-comparison-local-model-at-its-default-temperature).
-- **Claude model.** The default is `claude-opus-5-5`. A cheaper model can be set with `CLAUDE_MODEL`.
+Decided by the owner:
+
+- **Stock local model.** The first local results used a community-modified build because it was already installed. The owner decided that the public results should use the stock `gpt-oss:20b`. That is now the code default and the headline. The earlier results are kept and described in [Earlier local model](#earlier-local-model).
+- **Local temperature.** Temperature 0 was chosen before the first run, for repeatability. On the earlier model, both no-answer failures were the model looping in its reasoning, a known risk of temperature 0, and a single unscored retry of one of them (t16) at the default temperature finished with the right answer. The owner decided to keep temperature 0 as the headline and to add one labelled run of each kind at the default temperature. See [Second comparison](#second-comparison-local-model-at-its-default-temperature).
+- **Claude spend.** The owner approved the two Claude runs on `claude-opus-5-5`.
+
+Still open:
+
+- **Other local models.** See [docs/model-shortlist-plan.md](docs/model-shortlist-plan.md). Each model download waits for the owner's approval.
+- **Claude model.** The default is `claude-opus-5-5`. A cheaper model can be set with `CLAUDE_MODEL`. None has been run.
 
 ## Assumptions made while building
 
@@ -420,7 +473,11 @@ npm run bench -- --run evidence --provider local     # Run 2, local model only
 npm run bench -- --run evidence --provider claude    # Run 2, Claude only
 ```
 
+The local model defaults to `gpt-oss:20b` (`ollama pull gpt-oss:20b`). Set `$env:LOCAL_MODEL` to use another Ollama model. For the second comparison at the model's default temperature, set `$env:LOCAL_TEMPERATURE = "default"` and run the two local commands above. Those results go to `results/default-temperature/` and leave the headline results alone.
+
 Running one provider keeps the other provider's last results. Running one run keeps the other run's results.
+
+Run local benchmarks on mains power. A laptop on battery runs slower and may sleep mid run.
 
 Providers are plain objects that implement the `Provider` interface in [src/types.ts](src/types.ts) and are listed in [src/providers/index.ts](src/providers/index.ts).
 
