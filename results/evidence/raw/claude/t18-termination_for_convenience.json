@@ -1,0 +1,43 @@
+{
+  "taskId": "t18-termination_for_convenience",
+  "model": "claude-opus-5-5",
+  "seconds": 2.1431219000000055,
+  "response": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011ChnZxcr1b1Y2iEqfSitHM",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQStgcKEAgUGAI4AUIIdGhpbmtpbmcSDDDTHoS3rXD24oMgsRoMStJoSY4qnv2FVxqoIjCzUJFuUcFi/Aevf5QcziQU8iCte6tfHKqEMaxP7f3ATDxxwv5PlZGACrGQ/r4YpFEq0wZm8J4rQoxw5RcMxLuMZDC22usAuZBAfKrPasq2iRft6E9jXI+gCwNVqXrXbNwEiaUYFGa30Shco52sJ8gO2tV6SofhlJ3Lh7XrBAoC5imKNVAGuOssrM8+VzlUxAzTNegUWe1iNbOens3r3/wE4BVCEB7lj7yMK7pWZUd2i2dixIxBYnGnyRPNz9cAZAP2rxXP0t9yFV/I1VI+bcsxRYAQFiC4ZDTCPHcuSURYifrjftwB503M6kbKthqcrUGpshwZIBg3+MJjxESbPiqR5NhR5v/05n6aeOG6UolGM8iES/v/Qn9MVB6CWnGWwhjNSu0QSf1UugOfedXPmXyMpCkY+5yiQ4ychQnehsvN+9MIzdoxbT57U35qg6TZ9dDmOUJfcWIR0B3XNtrYvzen3w2qO+l/egJhM7+AH85brrZsrLxwk5OZFJKM8HsN+jBG//GQbqHTnpBl+dNUTqwXlEs8CRCX6XBk/zaFtPqTYgAqcXTaiLrG7RM8VDarF32yvnPXWu3xF0ZwC3LjjQlOf3nX69aOzgBLpBZr2UBpy9nlT861mRaH1HfjltsD0B0oZTACcf8Jj4dJy52PGJP3UylymRBAAVrKJouCsxSNgh6DGEwQyslK48CB2jCOnebmZ+FE79er2z2x9+sI/tq7Bjp/LIN+wH9tAlrNuPQke8rVGJ6AT1sczq3rDEs7qtOJsBUDx3JN3JajJJU2pkr/kCB3K7Pz3MuWloBYZVmWpti4CRIkyh5tgDZUrcjaTtM3QpEOfJmn6F0WOHmLhs4OQOGY66wWgPJQB7kWsscuWs+oGlVpc4evXLYcC5xI1wIFLFjPvblXAYvZ9dqYpm8syZDxzBxOQFeQ6O+AKktui71TuUrOCSXOvX9ZhP6jhllEKslp/rFMyo43e+UBtK7iJUiGeQdnCeQtSrVlQUr8SK7tYzFLu/RdSflkGdEXkWwxBxoiuirnzVWTU+FKftUapAzD2oUp+YbvHnOh2oNLDP2BS/rto8VZ1vUazYlLal8Fp+ONhjDv+SNFztwMtDiDEx9bnXTJAoyruixKh+L3Z4mvQFfpVpbNew+o/1zDP8aVjsCyCuR5rc1klLXQIyPfhYGl0AxsyB6y7qIB5nalh25V3YxbcRgB"
+      },
+      {
+        "type": "text",
+        "text": "{\"answer\": \"Yes\", \"quote\": \"(c) ninety (90) days following the date the Company gives CONSULTANT written notice of termination for any or no reason; or (d) CONSULTANT may terminate this Agreement by giving ninety (90) days' written notice to REIT.\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 8080,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 219,
+      "output_tokens_details": {
+        "thinking_tokens": 124
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

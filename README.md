@@ -27,34 +27,36 @@ Only the answer is scored, under the [scoring rule](#scoring-rule). The block be
 | Provider | Model | Correct | Accuracy | Median s/task | Total s | Input tokens | Output tokens | API cost |
 |---|---|---|---|---|---|---|---|---|
 | local | huihui_ai/gpt-oss-abliterated:20b | 13 of 20 | 65% | 5.7 | 440.5 | 65532 | 43600 | $0.00 |
-| claude | claude-opus-5-5 | pending (not run yet) | | | | | | |
+| claude | claude-opus-5-5 | 17 of 20 | 85% | 1.4 | 34.3 | 105217 | 2498 | $0.4708 |
 
 ### Per task
 
-| Task | CUAD label | local answer | local ok | local s |
-|---|---|---|---|---|
-| t01-renewal_term | successive 1 year | 1 year | yes | 30.7 |
-| t02-renewal_term | successive 1 year | 1 year | yes | 3.8 |
-| t03-renewal_term | successive 10 years | 10 years | yes | 5.3 |
-| t04-renewal_term | (not present) | (no parseable answer) | NO | 142.0 |
-| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 3.1 |
-| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.3 |
-| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 |
-| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | 5.3 |
-| t09-governing_law | Nevada | Nevada | yes | 1.7 |
-| t10-governing_law | Maryland | Maryland | yes | 1.9 |
-| t11-governing_law | Ontario, Canada | Ontario | yes | 2.7 |
-| t12-governing_law | (not present) | Florida | NO | 9.3 |
-| t13-cap_on_liability | Yes | No | NO | 15.6 |
-| t14-cap_on_liability | Yes | Yes | yes | 16.6 |
-| t15-cap_on_liability | No | Yes | NO | 12.3 |
-| t16-cap_on_liability | No | (no parseable answer) | NO | 155.8 |
-| t17-termination_for_convenience | Yes | Yes | yes | 2.9 |
-| t18-termination_for_convenience | Yes | Yes | yes | 6.2 |
-| t19-termination_for_convenience | No | Yes | NO | 9.5 |
-| t20-termination_for_convenience | No | No | yes | 10.7 |
+| Task | CUAD label | local answer | local ok | local s | claude answer | claude ok | claude s |
+|---|---|---|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | 30.7 | NOT_PRESENT | NO | 3.8 |
+| t02-renewal_term | successive 1 year | 1 year | yes | 3.8 | 1 year | yes | 1.9 |
+| t03-renewal_term | successive 10 years | 10 years | yes | 5.3 | 10 years | yes | 1.7 |
+| t04-renewal_term | (not present) | (no parseable answer) | NO | 142.0 | NOT_PRESENT | yes | 1.3 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 3.1 | 90 days | yes | 1.0 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.3 | 90 days | yes | 1.1 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 | 90 days | yes | 1.1 |
+| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | 5.3 | NOT_PRESENT | yes | 1.3 |
+| t09-governing_law | Nevada | Nevada | yes | 1.7 | Nevada | yes | 1.3 |
+| t10-governing_law | Maryland | Maryland | yes | 1.9 | Maryland | yes | 1.2 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | 2.7 | Ontario | yes | 0.9 |
+| t12-governing_law | (not present) | Florida | NO | 9.3 | NOT_PRESENT | yes | 1.9 |
+| t13-cap_on_liability | Yes | No | NO | 15.6 | No | NO | 1.8 |
+| t14-cap_on_liability | Yes | Yes | yes | 16.6 | Yes | yes | 2.0 |
+| t15-cap_on_liability | No | Yes | NO | 12.3 | No | yes | 1.5 |
+| t16-cap_on_liability | No | (no parseable answer) | NO | 155.8 | No | yes | 1.3 |
+| t17-termination_for_convenience | Yes | Yes | yes | 2.9 | Yes | yes | 3.5 |
+| t18-termination_for_convenience | Yes | Yes | yes | 6.2 | Yes | yes | 1.5 |
+| t19-termination_for_convenience | No | Yes | NO | 9.5 | Yes | NO | 3.0 |
+| t20-termination_for_convenience | No | No | yes | 10.7 | No | yes | 1.1 |
 
 Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-06T20:17:54.071Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
+
+Run details for claude: claude-opus-5-5 on Anthropic API (cloud), started 2026-12-07T15:01:58.881Z, settings {"effort":"medium","max_tokens":8000,"thinking":"adaptive (always on for this model)"}.
 
 <!-- results:end -->
 
@@ -91,7 +93,7 @@ The block below is rewritten by `npm run bench -- --run evidence` each time it r
 | Provider | Model | Correct | Supported | Unsupported claims | Median s/task | Total s | Input tokens | Output tokens | API cost |
 |---|---|---|---|---|---|---|---|---|---|
 | local | huihui_ai/gpt-oss-abliterated:20b | 16 of 20 | 16 of 20 | 0 | 6.7 | 470.7 | 67012 | 35786 | $0.00 |
-| claude | claude-opus-5-5 | pending (not run yet) | | | | | | | |
+| claude | claude-opus-5-5 | 18 of 20 | 18 of 20 | 0 | 1.4 | 49.5 | 107417 | 3029 | $0.4902 |
 
 ### Per task: local
 
@@ -119,6 +121,33 @@ The block below is rewritten by `npm run bench -- --run evidence` each time it r
 | t20-termination_for_convenience | No | No | yes | not needed | yes | 4.8 |
 
 Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T00:58:58.345Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
+
+### Per task: claude
+
+| Task | CUAD label | Answer | Correct | Quote | Supported | Seconds |
+|---|---|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 7.0 |
+| t02-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 2.1 |
+| t03-renewal_term | successive 10 years | 10 years | yes | found in text | yes | 1.5 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | not needed | yes | 1.1 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 1.0 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 1.3 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 1.3 |
+| t08-notice_to_terminate_renewal | (not present) | NOT_PRESENT | yes | not needed | yes | 1.5 |
+| t09-governing_law | Nevada | Nevada | yes | found in text | yes | 1.1 |
+| t10-governing_law | Maryland | Maryland | yes | found in text | yes | 5.4 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | found in text | yes | 0.9 |
+| t12-governing_law | (not present) | NOT_PRESENT | yes | not needed | yes | 1.4 |
+| t13-cap_on_liability | Yes | No | NO | not needed | NO | 3.3 |
+| t14-cap_on_liability | Yes | Yes | yes | found in text | yes | 10.1 |
+| t15-cap_on_liability | No | No | yes | not needed | yes | 1.1 |
+| t16-cap_on_liability | No | No | yes | not needed | yes | 1.4 |
+| t17-termination_for_convenience | Yes | Yes | yes | found in text | yes | 3.3 |
+| t18-termination_for_convenience | Yes | Yes | yes | found in text | yes | 2.1 |
+| t19-termination_for_convenience | No | Yes | NO | found in text | NO | 1.4 |
+| t20-termination_for_convenience | No | No | yes | not needed | yes | 1.1 |
+
+Run details for claude: claude-opus-5-5 on Anthropic API (cloud), started 2026-12-07T15:02:34.483Z, settings {"effort":"medium","max_tokens":8000,"thinking":"adaptive (always on for this model)"}.
 
 <!-- evidence:end -->
 

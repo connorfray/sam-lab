@@ -1,0 +1,43 @@
+{
+  "taskId": "t19-termination_for_convenience",
+  "model": "claude-opus-5-5",
+  "seconds": 3.016397399999998,
+  "response": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011ChnZtvNbh2sKjaFLBdUm9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSxwkKEAgUGAI4AUIIdGhpbmtpbmcSDIK1hqgN0iszE8EPxxoMhbIJwMtrWcrLxE9BIjCzwQGyelTgGjI2xzGE+MertaWraKLSi9B06/ETvrfihTOEu8BEOHMyK1f+kg1APsIq5AiURllnlBaoE7ao2qU332m63duO3nU4Js/U7xkjh6mgKLRVh7gLxWbJiCqQu6MB6QcCyuJ4nQ3mAZ9iaTQQ0/hSnLcBkH+KGEjuW1fP1TvszLHYqiIfx3V5HdgzD28ImEqL1c1SSY8FgwafRTQe95DDM4SOsjNjkSxH7mV6uWXrF02EvgH1BIlW2WWHLAYjn/6WuLrUMWx5WfnyQOKRfcyq9kn6gkr2QiDY8ryJDpz2pliQgZMX+ry0UrrOd5a/jA86/j2q2/63SbHpabw39oTKFRZUpEeKdAR9+3/nKhTZViaznh8/m4lfe8NFAbVKtCyXCpPEF5pVgvR4hRw1F99uy1k+vxGSi0vUhDSareB0JOMTIhjuADx0Zveaff8+ocAwU8uRIihHrEYv52llPh4+X+Qq93wR5L7KWMPSl8IyTR/9n0TqyC7AG4unvmO3vJkx2I6hh8l/knaJBdVeJ+G9fBZUF3jjQ6AMdTjkL1XOfEsdTb/s8ZuHrGPti8to6hPlO/DT1o30+FCO3cFAMG3W0vGSKrszbgV0REJDF3T4p1wEQ20zj5PyoG7J3R8PPZim9a7OUQI2iWH0EAjBePcpsx987cC8IY752277SK5Ya6zs37a94dub3QuYU71N65WqegInkQvGhAlk5tNN+LNzsydo4Bf1ssDoXs+MX25k7qkFRoP2QOw0EARWkP2do3Gcw0kED1MBMJvv+Y2QPbbWMcsseveIRE3wI4ubH4wCC3wNgqb8+kQ/YvB5D/8V3XIyWvYWoo0F+rhdkcwSJigwV4zZwwhY6IJY9NuGo5d2SE2XlZG0l252IWLeDNctdWFnxEnTRR/nIAjcMMxlL7o6DiB1TPf+S5S6xzPY0HJ7NXcdNu3hqeqp2e+Z9xw+yfC+QKMesiXUUNCb6nWb18gsQQvOXB9P0NJ0G31RwhZK2tWFXEM5mIXXHhvX208n3CvEZ5mCFWSaIAYRDFsIDfhUddfz+TpqwWTzv4p2QT+s6Cgt/cDv9xEBFEivNtoLrEehSFjRmVaReMmpy1Nah8bsrMZMtqkkvkHQJSWZ6GCvNU5ouI3d+Ji7oqx2edgO24eRpNo6s+0S4qyymOjs4y3aeP28mt3rFeAwn+urhyZPX8E3uHkrdl2dz0Vs4DRTkzW8+j6SptAnuqkkqwG2L3OqRhSEIlPIsqRMXh61C0sEgDUN0Jk/+6ElOlfCu+2+DqYjW8ijPBnqQz6DkEBjUP33e1tiyPrJsFcmAEl7MUzvoca25OLtdVxNTe6xXPDyoejlNifb6r2Ac8WMl9h3mATxlycKVSzBKXTWrL/zrMaaWJwoW/zoFW6aXbt5pFo1j4uUPvoxzGuSlb1rU1EZgGkeqPMro5nUugaTjNxZ8vL6wxUPzI2ydwgCpdAAabQ3Bu+07f6emYlW2D0dDIQZMfN/v9+Lrc7LOo6i1qkW7ZEgbqmWFNdWHoquin7gmTnwHhjI+7lprbJ3CGVbc17pYZPnU1TSIRgB"
+      },
+      {
+        "type": "text",
+        "text": "{\"answer\": \"Yes\", \"quote\": \"This Agreement is terminable with respect to the Fund, without penalty, (a) on 60 days' written notice, by vote of a majority of the Qualified Trustees or by vote of a majority (as defined in the 1940 Act) of the outstanding voting securities of the Fund or (b) on 90 days' written notice by Integrity.\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 7695,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 359,
+      "output_tokens_details": {
+        "thinking_tokens": 233
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

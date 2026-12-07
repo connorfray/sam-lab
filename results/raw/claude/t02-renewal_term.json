@@ -1,0 +1,43 @@
+{
+  "taskId": "t02-renewal_term",
+  "model": "claude-opus-5-5",
+  "seconds": 1.9116986999999999,
+  "response": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011ChnZrxzZAdrdbTqL4z2r2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQS5QYKEAgUGAI4AUIIdGhpbmtpbmcSDCjhSh3To7FsgTg2uhoMMKN4MzsaVJJUDL3jIjCvrtOs46/P1K+f9/5gAp84zZ5eskT7anUXtScPmtnEFc6O5k0L9P4oRYRfmUO0zMYqggag/YNvAT87upBlyvomcYfsQuw4joZ1w1Ved91fmgKtaSPoIH8EDMSG8KrOPwWJH+ojTz2GVovtIVaNXWuGPhK7f4lf9Nujo8vtRhvD916wsXDKVM4R5L8bKm+7Z+A/Q/xebR+nCNXyLk9Jc8IZ48Ro2wub8ZewP38thZ0TNGQTl432oxIQ6BivTc13jsm7tojjke+B2mYcDifCvP3FI+XcXOI/KIRSo2AV01v6Do3qTBa/G61aFSd6zVbt5ZVj4C+KYFSvQ/s9BOWa4f6jQ1ULq+lSSPGR1TDu3TLcltgTt9sPz4Bub5AUi30652OYVGlgu/S8iTIV4MaFsOg2hF6VqZAKcIHnIOQkVGOKRR2mlNcRu0A2jdlnH4dKXDIzZEA3kYqkJesL80+2QqMH5dr4R6zl2YVGrDWcQWcfQ0weDZD5qghR7EeJ8qO20wyZ8S4mq6XIw0BQ5WTBwDqx22bEnpnRfTOM1SycSkEs440jyCtrNRC/NY50WvpG/AuTN8wplQw/zqQRfIornhSJseVJ8ZaUFSMe/triW9ibPn/j6Waqzu2NLxop5s69x2zj/w9VN6BUmqFmmwnYLKjPpAYM5l5H3ch/r3NwNkxi7xoqI8Mturad5gqAleqU6ekxsu3HstFizyBP1myk4scOAIsgQSG6w0Ys+GJnoenOLyxWbt20htxtrU5w/gt9jYZ4/HVz9pvBSbEjeIYEA5WLuWq7OMoRUV7yl8fntlzML7WLgVJ1p9ZxCufklfTRJ6ZKTVfeV1pZg8eHnBhoBDvpYyeC4Vlx0jSYbpmxateUEXi0B+0P6VgaUcyvtcACB0jz1oHEE15yl+a1Fun4pVt3UMaYIJYhyI5zrMsatQWAP5mxibpnD96wjMha6cNAez18rZt4EUPRiFqw+wDnAdOshqn2tAZ7KTk0HSQVRZ2JR+PFvPDPIX84TLb3InRPx1jt9W8RSbtYqpryqzjxj9Aj2kPPKyuCeu/Y5OGbS2wgmBJpZ3bKUBXpRuh9jEilVE+IH8Nm8xgB"
+      },
+      {
+        "type": "text",
+        "text": "{\"answer\": \"1 year\", \"quote\": \"Bankers Bank may, at its option, renew maintenance for subsequent periods of one (1) year each\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1552,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 152,
+      "output_tokens_details": {
+        "thinking_tokens": 100
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

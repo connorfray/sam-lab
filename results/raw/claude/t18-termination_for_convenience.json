@@ -1,0 +1,43 @@
+{
+  "taskId": "t18-termination_for_convenience",
+  "model": "claude-opus-5-5",
+  "seconds": 1.5334231,
+  "response": {
+    "model": "claude-opus-5-5",
+    "id": "msg_011ChnZtpKTvD6JPYM68xK5P",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSyQYKEAgUGAI4AUIIdGhpbmtpbmcSDKSJiDvgGYJATi9c9RoMrHwHzemcIW+drEoMIjAwDuvjdyhDOSWtc15xGS026dJlUMt/wUGYSMTC8xglFTSoBjc4S1dnj6laWSJ8Kfcq5gVVebc6j4wW7I0ZOE2VfJtn4ucsUbQvcW8RWR0L19aswYyIwYpsVHOAvdJUCvdPgSzB8OS88JySBRyzc4x6zptx8duDJ+APy3oOARgI1NS6VsKbZ6+5vVZ6LuqF7WaBgtVhOH/osVbf0ZL/OXOlHkUyE4fj8Uak1F3Ty77wimdTNr/0A3AiP0CS/1ZEXBSrD8q9ThxqyPf6S/xxTnW/WyKj06pk5M9V0/nFbDaxN6lc3YaVMKvnQy3mtHmPDuaxnITxDDROh3/vtODtCtWLFeLwqbuVVNK7KaQScWgDm7v0skVT1xyG1ckVOQvJHGo01xLdf77q7MbXOIkXaB2aLj5svS2udp+krJn1mTD9yoytP50wFqyIFrPPSK9EcbODzSYLDVewMqKG2WMJw1bshrfzqo1s2y90xu0JStTPI3eKd1NG2PTnG13oDnT41MaAtpKqGoyAh/ewhbMPrbkzakp4JP1FgSu2AMf2Gw4MlHKfdUF3YUeFNqNKhKQdjiFZRbWvWmTzb4dcW7XYO1qlNP3ZezFnziMDJpTKDD4vd3EN9VkcRW2OsXOazIfWT4W6+772b/Ll3Me1OPfAda3Obq7vI6Fxhl0e0FSnhrXhFfKYpE9WTjGico7i1m/Jx5bG6LfN2m039A5Eo2l/twKqmehZI2iFXRmMI+/eIAEu+hKwtUzmp/lwblCFDcS1SgTWXuSNz8bte0QwuHczoiZR+wwVv6PbXQmRoU7WM0iPQUqxBg1DVAseMSKgis2oQjIMmzCjRQ8E8SsaZZTUqzanoNf60jR+st0xOzgEZTHzn/G/5C/80m/Cje/pVV6Y8fPQEUz750LncwLJFuQojN5MSvntcvIrhIzQsm6VpplAsl4g/H9MP3sdav6RgFd/qu6ewl7Ll5exZM52owxF2rJH2QZLErz9knnS2KhAqIRWn9yKd316z5ZgJ3VC3G9lYIBTZIpNxv/RiFwe96iMPrvfS3I0wn3H6eVsGAE="
+      },
+      {
+        "type": "text",
+        "text": "{\"answer\": \"Yes\", \"quote\": \"ninety (90) days following the date the Company gives CONSULTANT written notice of termination for any or no reason\"}"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 7970,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 81
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
