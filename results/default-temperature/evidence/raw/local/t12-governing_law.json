@@ -1,0 +1,23 @@
+{
+  "taskId": "t12-governing_law",
+  "model": "gpt-oss:20b",
+  "seconds": 0.8987310999999972,
+  "response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:35:48.9348975Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"answer\":\"NOT_PRESENT\",\"quote\":\"NO_CLAUSE\"}",
+      "thinking": "We need to find a clause specifying governing law. Search the contract text: I read through quickly. There's no mention of governing law. There's no mention of \"governed by the laws of\" anywhere. So answer should be NOT_PRESENT. Quote: \"NO_CLAUSE\"."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 897985400,
+    "load_duration": 3152400,
+    "prompt_eval_count": 3807,
+    "prompt_eval_cached_count": 3802,
+    "prompt_eval_duration": 29198000,
+    "eval_count": 80,
+    "eval_duration": 777022000
+  }
+}

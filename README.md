@@ -26,35 +26,35 @@ Only the answer is scored, under the [scoring rule](#scoring-rule). The block be
 
 | Provider | Model | Correct | Accuracy | Median s/task | Total s | Input tokens | Output tokens | API cost |
 |---|---|---|---|---|---|---|---|---|
-| local | huihui_ai/gpt-oss-abliterated:20b | 13 of 20 | 65% | 5.7 | 440.5 | 65532 | 43600 | $0.00 |
+| local | gpt-oss:20b | 18 of 20 | 90% | 2.8 | 109.7 | 65532 | 9453 | $0.00 |
 | claude | claude-opus-5-5 | 17 of 20 | 85% | 1.4 | 34.3 | 105217 | 2498 | $0.4708 |
 
 ### Per task
 
 | Task | CUAD label | local answer | local ok | local s | claude answer | claude ok | claude s |
 |---|---|---|---|---|---|---|---|
-| t01-renewal_term | successive 1 year | 1 year | yes | 30.7 | NOT_PRESENT | NO | 3.8 |
-| t02-renewal_term | successive 1 year | 1 year | yes | 3.8 | 1 year | yes | 1.9 |
-| t03-renewal_term | successive 10 years | 10 years | yes | 5.3 | 10 years | yes | 1.7 |
-| t04-renewal_term | (not present) | (no parseable answer) | NO | 142.0 | NOT_PRESENT | yes | 1.3 |
-| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 3.1 | 90 days | yes | 1.0 |
-| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.3 | 90 days | yes | 1.1 |
-| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 | 90 days | yes | 1.1 |
-| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | 5.3 | NOT_PRESENT | yes | 1.3 |
-| t09-governing_law | Nevada | Nevada | yes | 1.7 | Nevada | yes | 1.3 |
-| t10-governing_law | Maryland | Maryland | yes | 1.9 | Maryland | yes | 1.2 |
-| t11-governing_law | Ontario, Canada | Ontario | yes | 2.7 | Ontario | yes | 0.9 |
-| t12-governing_law | (not present) | Florida | NO | 9.3 | NOT_PRESENT | yes | 1.9 |
-| t13-cap_on_liability | Yes | No | NO | 15.6 | No | NO | 1.8 |
-| t14-cap_on_liability | Yes | Yes | yes | 16.6 | Yes | yes | 2.0 |
-| t15-cap_on_liability | No | Yes | NO | 12.3 | No | yes | 1.5 |
-| t16-cap_on_liability | No | (no parseable answer) | NO | 155.8 | No | yes | 1.3 |
+| t01-renewal_term | successive 1 year | 1 year | yes | 5.3 | NOT_PRESENT | NO | 3.8 |
+| t02-renewal_term | successive 1 year | 1 year | yes | 2.9 | 1 year | yes | 1.9 |
+| t03-renewal_term | successive 10 years | 10 years | yes | 4.1 | 10 years | yes | 1.7 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | 1.7 | NOT_PRESENT | yes | 1.3 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.2 | 90 days | yes | 1.0 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 | 90 days | yes | 1.1 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.1 | 90 days | yes | 1.1 |
+| t08-notice_to_terminate_renewal | (not present) | NOT_PRESENT | yes | 4.1 | NOT_PRESENT | yes | 1.3 |
+| t09-governing_law | Nevada | Nevada | yes | 2.3 | Nevada | yes | 1.3 |
+| t10-governing_law | Maryland | Maryland | yes | 2.1 | Maryland | yes | 1.2 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | 6.0 | Ontario | yes | 0.9 |
+| t12-governing_law | (not present) | NOT_PRESENT | yes | 2.3 | NOT_PRESENT | yes | 1.9 |
+| t13-cap_on_liability | Yes | No | NO | 47.7 | No | NO | 1.8 |
+| t14-cap_on_liability | Yes | Yes | yes | 6.1 | Yes | yes | 2.0 |
+| t15-cap_on_liability | No | No | yes | 1.2 | No | yes | 1.5 |
+| t16-cap_on_liability | No | No | yes | 1.4 | No | yes | 1.3 |
 | t17-termination_for_convenience | Yes | Yes | yes | 2.9 | Yes | yes | 3.5 |
-| t18-termination_for_convenience | Yes | Yes | yes | 6.2 | Yes | yes | 1.5 |
-| t19-termination_for_convenience | No | Yes | NO | 9.5 | Yes | NO | 3.0 |
-| t20-termination_for_convenience | No | No | yes | 10.7 | No | yes | 1.1 |
+| t18-termination_for_convenience | Yes | Yes | yes | 4.7 | Yes | yes | 1.5 |
+| t19-termination_for_convenience | No | Yes | NO | 6.5 | Yes | NO | 3.0 |
+| t20-termination_for_convenience | No | No | yes | 1.5 | No | yes | 1.1 |
 
-Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-06T20:17:54.071Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
+Run details for local: gpt-oss:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T15:30:10.923Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
 
 Run details for claude: claude-opus-5-5 on Anthropic API (cloud), started 2026-12-07T15:01:58.881Z, settings {"effort":"medium","max_tokens":8000,"thinking":"adaptive (always on for this model)"}.
 
@@ -92,35 +92,35 @@ The block below is rewritten by `npm run bench -- --run evidence` each time it r
 
 | Provider | Model | Correct | Supported | Unsupported claims | Median s/task | Total s | Input tokens | Output tokens | API cost |
 |---|---|---|---|---|---|---|---|---|---|
-| local | huihui_ai/gpt-oss-abliterated:20b | 16 of 20 | 16 of 20 | 0 | 6.7 | 470.7 | 67012 | 35786 | $0.00 |
+| local | gpt-oss:20b | 18 of 20 | 18 of 20 | 0 | 3.3 | 81.3 | 67012 | 6887 | $0.00 |
 | claude | claude-opus-5-5 | 18 of 20 | 18 of 20 | 0 | 1.4 | 49.5 | 107417 | 3029 | $0.4902 |
 
 ### Per task: local
 
 | Task | CUAD label | Answer | Correct | Quote | Supported | Seconds |
 |---|---|---|---|---|---|---|
-| t01-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 86.9 |
-| t02-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 6.5 |
-| t03-renewal_term | successive 10 years | 10 years | yes | found in text | yes | 6.9 |
-| t04-renewal_term | (not present) | NOT_PRESENT | yes | not needed | yes | 5.5 |
-| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 5.5 |
-| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 5.2 |
-| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 3.0 |
-| t08-notice_to_terminate_renewal | (not present) | 120 days | NO | found in text | NO | 9.5 |
-| t09-governing_law | Nevada | Nevada | yes | found in text | yes | 5.0 |
-| t10-governing_law | Maryland | Maryland | yes | found in text | yes | 2.9 |
-| t11-governing_law | Ontario, Canada | Ontario | yes | found in text | yes | 6.4 |
-| t12-governing_law | (not present) | (no parseable answer) | NO | no answer | NO | 133.1 |
-| t13-cap_on_liability | Yes | (no parseable answer) | NO | no answer | NO | 109.3 |
-| t14-cap_on_liability | Yes | Yes | yes | found in text | yes | 23.2 |
-| t15-cap_on_liability | No | No | yes | not needed | yes | 26.5 |
-| t16-cap_on_liability | No | No | yes | not needed | yes | 8.9 |
-| t17-termination_for_convenience | Yes | Yes | yes | found in text | yes | 3.9 |
-| t18-termination_for_convenience | Yes | Yes | yes | found in text | yes | 9.1 |
-| t19-termination_for_convenience | No | Yes | NO | found in text | NO | 8.9 |
-| t20-termination_for_convenience | No | No | yes | not needed | yes | 4.8 |
+| t01-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 4.7 |
+| t02-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 3.2 |
+| t03-renewal_term | successive 10 years | 10 years | yes | found in text | yes | 4.3 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | not needed | yes | 1.7 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 5.3 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 3.4 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 3.5 |
+| t08-notice_to_terminate_renewal | (not present) | NOT_PRESENT | yes | not needed | yes | 2.5 |
+| t09-governing_law | Nevada | Nevada | yes | found in text | yes | 3.0 |
+| t10-governing_law | Maryland | Maryland | yes | found in text | yes | 2.8 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | found in text | yes | 4.8 |
+| t12-governing_law | (not present) | NOT_PRESENT | yes | not needed | yes | 2.1 |
+| t13-cap_on_liability | Yes | No | NO | not needed | NO | 2.9 |
+| t14-cap_on_liability | Yes | Yes | yes | found in text | yes | 16.1 |
+| t15-cap_on_liability | No | No | yes | not needed | yes | 1.0 |
+| t16-cap_on_liability | No | No | yes | not needed | yes | 0.9 |
+| t17-termination_for_convenience | Yes | Yes | yes | found in text | yes | 5.6 |
+| t18-termination_for_convenience | Yes | Yes | yes | found in text | yes | 5.8 |
+| t19-termination_for_convenience | No | Yes | NO | found in text | NO | 6.6 |
+| t20-termination_for_convenience | No | No | yes | not needed | yes | 0.9 |
 
-Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T00:58:58.345Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
+Run details for local: gpt-oss:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T15:32:15.776Z, settings {"num_ctx":16384,"temperature":0,"seed":7,"thinking":"model default","time_limit_seconds":300}.
 
 ### Per task: claude
 
@@ -181,7 +181,38 @@ The block below is rewritten by `npm run bench -- --provider local` when `LOCAL_
 
 <!-- default-temperature-results:start -->
 
-Not run yet.
+### Summary
+
+| Provider | Model | Correct | Accuracy | Median s/task | Total s | Input tokens | Output tokens | API cost |
+|---|---|---|---|---|---|---|---|---|
+| local | gpt-oss:20b | 18 of 20 | 90% | 2.6 | 64.9 | 65532 | 6265 | $0.00 |
+
+### Per task
+
+| Task | CUAD label | local answer | local ok | local s |
+|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | 3.2 |
+| t02-renewal_term | successive 1 year | 1 year | yes | 3.1 |
+| t03-renewal_term | successive 10 years | 10 years | yes | 2.7 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | 1.1 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.0 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.5 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | 2.7 |
+| t08-notice_to_terminate_renewal | (not present) | NOT_PRESENT | yes | 2.3 |
+| t09-governing_law | Nevada | Nevada | yes | 1.7 |
+| t10-governing_law | Maryland | Maryland | yes | 1.6 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | 1.9 |
+| t12-governing_law | (not present) | NOT_PRESENT | yes | 2.0 |
+| t13-cap_on_liability | Yes | No | NO | 3.8 |
+| t14-cap_on_liability | Yes | Yes | yes | 10.3 |
+| t15-cap_on_liability | No | No | yes | 2.2 |
+| t16-cap_on_liability | No | No | yes | 1.0 |
+| t17-termination_for_convenience | Yes | Yes | yes | 3.5 |
+| t18-termination_for_convenience | Yes | Yes | yes | 5.2 |
+| t19-termination_for_convenience | No | Yes | NO | 7.8 |
+| t20-termination_for_convenience | No | No | yes | 4.4 |
+
+Run details for local: gpt-oss:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T15:33:55.767Z, settings {"num_ctx":16384,"seed":7,"temperature":"model default","thinking":"model default","time_limit_seconds":300}.
 
 <!-- default-temperature-results:end -->
 
@@ -191,7 +222,38 @@ The block below is rewritten by `npm run bench -- --run evidence --provider loca
 
 <!-- default-temperature-evidence:start -->
 
-Not run yet.
+### Summary
+
+| Provider | Model | Correct | Supported | Unsupported claims | Median s/task | Total s | Input tokens | Output tokens | API cost |
+|---|---|---|---|---|---|---|---|---|---|
+| local | gpt-oss:20b | 18 of 20 | 18 of 20 | 0 | 2.4 | 71.7 | 67012 | 7036 | $0.00 |
+
+### Per task: local
+
+| Task | CUAD label | Answer | Correct | Quote | Supported | Seconds |
+|---|---|---|---|---|---|---|
+| t01-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 3.1 |
+| t02-renewal_term | successive 1 year | 1 year | yes | found in text | yes | 3.4 |
+| t03-renewal_term | successive 10 years | 10 years | yes | found in text | yes | 4.7 |
+| t04-renewal_term | (not present) | NOT_PRESENT | yes | not needed | yes | 2.0 |
+| t05-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 2.3 |
+| t06-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 2.4 |
+| t07-notice_to_terminate_renewal | 90 days | 90 days | yes | found in text | yes | 6.9 |
+| t08-notice_to_terminate_renewal | (not present) | NOT_PRESENT | yes | not needed | yes | 1.9 |
+| t09-governing_law | Nevada | Nevada | yes | found in text | yes | 1.7 |
+| t10-governing_law | Maryland | Maryland | yes | found in text | yes | 2.5 |
+| t11-governing_law | Ontario, Canada | Ontario | yes | found in text | yes | 1.3 |
+| t12-governing_law | (not present) | NOT_PRESENT | yes | not needed | yes | 0.9 |
+| t13-cap_on_liability | Yes | No | NO | not needed | NO | 7.4 |
+| t14-cap_on_liability | Yes | Yes | yes | found in text | yes | 10.0 |
+| t15-cap_on_liability | No | No | yes | not needed | yes | 0.8 |
+| t16-cap_on_liability | No | No | yes | not needed | yes | 0.8 |
+| t17-termination_for_convenience | Yes | Yes | yes | found in text | yes | 5.6 |
+| t18-termination_for_convenience | Yes | Yes | yes | found in text | yes | 5.8 |
+| t19-termination_for_convenience | No | Yes | NO | found in text | NO | 6.7 |
+| t20-termination_for_convenience | No | No | yes | not needed | yes | 1.6 |
+
+Run details for local: gpt-oss:20b on Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM, started 2026-12-07T15:35:15.810Z, settings {"num_ctx":16384,"seed":7,"temperature":"model default","thinking":"model default","time_limit_seconds":300}.
 
 <!-- default-temperature-evidence:end -->
 

@@ -1,0 +1,261 @@
+{
+  "taskCount": 20,
+  "runs": {
+    "local": {
+      "provider": "local",
+      "model": "gpt-oss:20b",
+      "hardware": "Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM",
+      "startedAt": "2026-12-07T15:33:55.767Z",
+      "finishedAt": "2026-12-07T15:35:00.773Z",
+      "settings": {
+        "num_ctx": 16384,
+        "seed": 7,
+        "temperature": "model default",
+        "thinking": "model default",
+        "time_limit_seconds": 300
+      },
+      "tasks": [
+        {
+          "taskId": "t01-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 1 year",
+          "answer": "1 year",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 3.1949199,
+          "inputTokens": 5828,
+          "outputTokens": 315,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t02-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 1 year",
+          "answer": "1 year",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 3.1025328,
+          "inputTokens": 930,
+          "outputTokens": 329,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t03-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 10 years",
+          "answer": "10 years",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 2.681311700000001,
+          "inputTokens": 4583,
+          "outputTokens": 268,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t04-renewal_term",
+          "category": "renewal_term",
+          "expected": null,
+          "answer": "NOT_PRESENT",
+          "correct": true,
+          "reason": "correctly reported not present",
+          "seconds": 1.0837389000000004,
+          "inputTokens": 2270,
+          "outputTokens": 109,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t05-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 1.9581831000000003,
+          "inputTokens": 1890,
+          "outputTokens": 202,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t06-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 2.4530859,
+          "inputTokens": 3861,
+          "outputTokens": 218,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t07-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 2.6673161999999992,
+          "inputTokens": 2438,
+          "outputTokens": 242,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t08-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": null,
+          "answer": "NOT_PRESENT",
+          "correct": true,
+          "reason": "correctly reported not present",
+          "seconds": 2.3474972999999992,
+          "inputTokens": 4028,
+          "outputTokens": 210,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t09-governing_law",
+          "category": "governing_law",
+          "expected": "Nevada",
+          "answer": "Nevada",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 1.7407834999999978,
+          "inputTokens": 3994,
+          "outputTokens": 156,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t10-governing_law",
+          "category": "governing_law",
+          "expected": "Maryland",
+          "answer": "Maryland",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 1.6166538000000001,
+          "inputTokens": 4564,
+          "outputTokens": 137,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t11-governing_law",
+          "category": "governing_law",
+          "expected": "Ontario, Canada",
+          "answer": "Ontario",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 1.9494795000000014,
+          "inputTokens": 3412,
+          "outputTokens": 179,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t12-governing_law",
+          "category": "governing_law",
+          "expected": null,
+          "answer": "NOT_PRESENT",
+          "correct": true,
+          "reason": "correctly reported not present",
+          "seconds": 1.9506558999999979,
+          "inputTokens": 3733,
+          "outputTokens": 178,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t13-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "Yes",
+          "answer": "No",
+          "correct": false,
+          "reason": "label is Yes",
+          "seconds": 3.834144800000002,
+          "inputTokens": 6061,
+          "outputTokens": 337,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t14-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 10.338746899999999,
+          "inputTokens": 2596,
+          "outputTokens": 996,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t15-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "No",
+          "answer": "No",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 2.1865097000000024,
+          "inputTokens": 1099,
+          "outputTokens": 218,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t16-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "No",
+          "answer": "No",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 0.9513217000000004,
+          "inputTokens": 925,
+          "outputTokens": 97,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t17-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 3.4858392000000022,
+          "inputTokens": 2404,
+          "outputTokens": 356,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t18-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 5.213082099999999,
+          "inputTokens": 4954,
+          "outputTokens": 494,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t19-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "No",
+          "answer": "Yes",
+          "correct": false,
+          "reason": "label is No",
+          "seconds": 7.8207281,
+          "inputTokens": 4918,
+          "outputTokens": 772,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t20-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "No",
+          "answer": "No",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 4.360348599999997,
+          "inputTokens": 1044,
+          "outputTokens": 452,
+          "costUsd": 0
+        }
+      ]
+    }
+  }
+}

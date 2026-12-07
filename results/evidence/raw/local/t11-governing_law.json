@@ -1,23 +1,23 @@
 {
   "taskId": "t11-governing_law",
-  "model": "huihui_ai/gpt-oss-abliterated:20b",
-  "seconds": 6.35339929999999,
+  "model": "gpt-oss:20b",
+  "seconds": 4.756084199999997,
   "response": {
-    "model": "huihui_ai/gpt-oss-abliterated:20b",
-    "created_at": "2026-12-07T01:01:21.5362248Z",
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:32:54.9834296Z",
     "message": {
       "role": "assistant",
       "content": "{\"answer\":\"Ontario\",\"quote\":\"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"}",
-      "thinking": "We need to find which state's or country's law governs the interpretation of this contract. The contract says: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"\n\nThus the law is the Province of Ontario, Canada. So answer: \"Ontario\" or \"Canada\"? The question: \"Which state's or country's law governs the interpretation of this contract? Answer with the name only, such as \"Texas\" or \"England\".\"\n\nThus answer: \"Ontario\" or \"Canada\"? The contract says \"Province of Ontario\". So answer \"Ontario\". Provide JSON with answer and quote. The quote must be a passage copied word for word from the contract that supports the answer. So we need to copy the clause: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"\n\nWe need to copy exactly as one unbroken passage. So we will copy that entire clause. Ensure no line breaks? It says \"one unbroken passage\". So we need to copy the entire clause as one continuous string. We can copy the entire clause. Let's copy:\n\n\"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"\n\nWe need to ensure no line breaks. So we will put it as one line. Provide JSON: {\"answer\":\"Ontario\",\"quote\":\"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"}\n\nCheck: The answer is \"Ontario\". Provide JSON."
+      "thinking": "We need to find clause about governing law. Search for \"law\" or \"jurisdiction\". In contract: near end: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"\n\nThus governing law: Province of Ontario and federal laws of Canada. The question: \"Which state's or country's law governs the interpretation of this contract? Answer with the name only, such as 'Texas' or 'England'.\" So we need to give name only. The governing law is \"Ontario\" (province). But also Canada. The question expects a state or country name. The contract says \"Province of Ontario\" and \"federal laws of Canada\". So answer could be \"Ontario\" or \"Canada\". Which one? The question: \"Which state's or country's law governs the interpretation of this contract?\" So we can answer \"Ontario\" (province) or \"Canada\". The contract says both. But the governing law is the laws of the Province of Ontario and the federal laws of Canada. So the answer could be \"Ontario\" or \"Canada\". The question expects a single name. I'd choose \"Ontario\" because it's a province. But the question says \"state's or country's law\". So \"Ontario\" is a province, not a state. But it's a jurisdiction. The contract says \"Province of Ontario\". So answer \"Ontario\". Provide quote."
     },
     "done": true,
     "done_reason": "stop",
-    "total_duration": 6352504300,
-    "load_duration": 3085300,
+    "total_duration": 4755368100,
+    "load_duration": 3588400,
     "prompt_eval_count": 3486,
     "prompt_eval_cached_count": 0,
-    "prompt_eval_duration": 612476000,
-    "eval_count": 549,
-    "eval_duration": 5668355000
+    "prompt_eval_duration": 601373000,
+    "eval_count": 399,
+    "eval_duration": 4074995000
   }
 }

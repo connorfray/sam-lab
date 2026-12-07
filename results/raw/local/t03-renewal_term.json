@@ -1,23 +1,23 @@
 {
   "taskId": "t03-renewal_term",
-  "model": "huihui_ai/gpt-oss-abliterated:20b",
-  "seconds": 5.2659038,
+  "model": "gpt-oss:20b",
+  "seconds": 4.059639500000001,
   "response": {
-    "model": "huihui_ai/gpt-oss-abliterated:20b",
-    "created_at": "2026-12-06T20:18:33.8953871Z",
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:30:23.2678482Z",
     "message": {
       "role": "assistant",
       "content": "{\"answer\":\"10 years\",\"quote\":\"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\"}",
-      "thinking": "We need to answer: \"What is the renewal term after the initial term expires? Count automatic renewals and extensions one party can trigger with prior notice. Answer with a number and a unit, such as '2 years' or '6 months'. If the contract has no renewal term, answer 'NOT_PRESENT'.\"\n\nWe need to find renewal term after initial term expires. In the contract, section 1.3 Renewal: \"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.\"\n\nSo renewal term is ten (10) years. Also notice period is six months. The question: \"What is the renewal term after the initial term expires? Count automatic renewals and extensions one party can trigger with prior notice.\" So renewal term is 10 years. The notice period is 6 months. But the question: \"Answer with a number and a unit, such as '2 years' or '6 months'.\" So we need to answer \"10 years\" or \"10 years\" maybe. The renewal term is 10 years. The notice period is 6 months. But the question: \"Count automatic renewals and extensions one party can trigger with prior notice.\" That might refer to the renewal term after initial term expires. So the renewal term is 10 years. The notice period is 6 months. But the answer should be \"10 years\" or \"10 years\" maybe. The question: \"What is the renewal term after the initial term expires? Count automatic renewals and extensions one party can trigger with prior notice.\" So we need to answer \"10 years\" maybe. The unit: \"years\". So answer: \"10 years\". Provide quote: \"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\" That is the quote. So answer: {\"answer\":\"10 years\",\"quote\":\"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\"}"
+      "thinking": "We need to find renewal term after initial term expires. The contract says:\n\n1.2 Term: This agreement is for a term of ten (10) years.\n\n1.3 Renewal: This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.\n\nSo renewal term is ten years. Automatic renewals: each subsequent term is ten years. Extensions one party can trigger with prior notice: A six months notice must be given by either party of their intention to terminate relations due to any reason other than breach. That is termination notice, not renewal. But question: \"Count automatic renewals and extensions one party can trigger with prior notice.\" They want the renewal term after initial term expires. So answer: \"10 years\". Provide number and unit. So \"10 years\". Provide quote: the passage that says \"This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term.\""
     },
     "done": true,
     "done_reason": "stop",
-    "total_duration": 5264426300,
-    "load_duration": 3827400,
+    "total_duration": 4057958900,
+    "load_duration": 3834200,
     "prompt_eval_count": 4583,
-    "prompt_eval_cached_count": 4578,
-    "prompt_eval_duration": 27744000,
-    "eval_count": 529,
-    "eval_duration": 5137645000
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 800910000,
+    "eval_count": 301,
+    "eval_duration": 3192154000
   }
 }

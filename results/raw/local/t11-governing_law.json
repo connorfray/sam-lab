@@ -1,23 +1,23 @@
 {
   "taskId": "t11-governing_law",
-  "model": "huihui_ai/gpt-oss-abliterated:20b",
-  "seconds": 2.7005543999999935,
+  "model": "gpt-oss:20b",
+  "seconds": 5.981439100000003,
   "response": {
-    "model": "huihui_ai/gpt-oss-abliterated:20b",
-    "created_at": "2026-12-06T20:21:15.6194112Z",
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:30:46.3844922Z",
     "message": {
       "role": "assistant",
-      "content": "{\"answer\":\"Ontario\",\"quote\":\"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\"}",
-      "thinking": "We need to find which state's or country's law governs the interpretation of this contract. The contract says: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So the answer is \"Ontario\" (province of Ontario, Canada). The question: \"Which state's or country's law governs the interpretation of this contract? Answer with the name only, such as \"Texas\" or \"England\". If the contract does not say, answer \"NOT_PRESENT\".\"\n\nThus answer: \"Ontario\". Provide JSON: {\"answer\":\"Ontario\",\"quote\":\"...\"} The quote should be the shortest passage that supports the answer. The relevant passage: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So quote: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" That is the shortest passage. Provide JSON."
+      "content": "{\"answer\":\"Ontario\",\"quote\":\"This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\"}",
+      "thinking": "We need to find the governing law clause. Search for \"law\" or \"jurisdiction\". In the contract, near the end: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein. The parties hereby attorn to the exclusive jurisdiction of the provincial and federal courts located in the city of Toronto, Ontario for all matters arising from this Agreement.\"\n\nThus the governing law is the Province of Ontario and the federal laws of Canada. The question: \"Which state's or country's law governs the interpretation of this contract?\" The answer should be the name only. The governing law is \"Ontario\" (province) and \"Canada\" (country). But the question expects a single name. The contract says \"Province of Ontario\" and \"federal laws of Canada\". Which one is the governing law? The clause says \"This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So the governing law is Ontario and Canada. But the question: \"Which state's or country's law governs the interpretation of this contract?\" It might accept \"Ontario\" or \"Canada\". The contract says both. But the question expects a single name. The best answer: \"Ontario\". But maybe \"Canada\" is also correct. The question: \"Which state's or country's law governs the interpretation of this contract?\" The contract says \"Province of Ontario\" and \"federal laws of Canada\". So the governing law is Ontario and Canada. But we need to answer with the name only. We could answer \"Ontario\" or \"Canada\". Which one is more appropriate? The clause says \"laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So the governing law is Ontario and Canada. But the question expects a single name. The contract does not say \"state\" but \"province\". The question says \"state's or country's law\". So we can answer \"Ontario\" (province) or \"Canada\" (country). The contract says both. But maybe the answer should be \"Ontario\". Because it's a province. But the question says \"state's or country's law\". So we can answer \"Ontario\". Let's answer \"Ontario\". Provide JSON."
     },
     "done": true,
     "done_reason": "stop",
-    "total_duration": 2699727900,
-    "load_duration": 3765800,
+    "total_duration": 5980564900,
+    "load_duration": 3227900,
     "prompt_eval_count": 3412,
-    "prompt_eval_cached_count": 3407,
-    "prompt_eval_duration": 27401000,
-    "eval_count": 265,
-    "eval_duration": 2591074000
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 632818000,
+    "eval_count": 495,
+    "eval_duration": 5278428000
   }
 }

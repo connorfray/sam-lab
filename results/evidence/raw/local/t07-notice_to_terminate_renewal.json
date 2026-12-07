@@ -1,23 +1,23 @@
 {
   "taskId": "t07-notice_to_terminate_renewal",
-  "model": "huihui_ai/gpt-oss-abliterated:20b",
-  "seconds": 3.020711600000039,
+  "model": "gpt-oss:20b",
+  "seconds": 3.5250218000000024,
   "response": {
-    "model": "huihui_ai/gpt-oss-abliterated:20b",
-    "created_at": "2026-12-07T01:00:57.8517892Z",
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:32:41.9103861Z",
     "message": {
       "role": "assistant",
       "content": "{\"answer\":\"90 days\",\"quote\":\"unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\"}",
-      "thinking": "We need to find clause about notice period to stop renewal. In clause 1: \"This agreement shall be for a term of five years from the date of this document. This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\" So notice period is 90 days. Provide answer \"90 days\". Quote: the passage. We need to copy exactly. The passage: \"unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\" We need to include the entire clause? The question: \"What notice period must a party give to stop the contract from renewing?\" So answer: \"90 days\". Quote: the passage. Provide JSON."
+      "thinking": "We need to find clause about renewal and notice period. In contract: Section 1: \"This agreement shall be for a term of five years from the date of this document. This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\"\n\nThus notice period: at least 90 days prior. So answer: \"90 days\". Provide JSON with answer and quote. Quote must be passage exactly as in contract. Let's copy: \"unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\" But we need to include the whole clause? The passage: \"unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\" That is the exact text. Let's ensure no extra spaces. The contract text: \"unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.\" Yes.\n\nReturn JSON."
     },
     "done": true,
     "done_reason": "stop",
-    "total_duration": 3018723700,
-    "load_duration": 2741900,
+    "total_duration": 3524127600,
+    "load_duration": 3498600,
     "prompt_eval_count": 2512,
     "prompt_eval_cached_count": 0,
-    "prompt_eval_duration": 423552000,
-    "eval_count": 235,
-    "eval_duration": 2541025000
+    "prompt_eval_duration": 417109000,
+    "eval_count": 307,
+    "eval_duration": 3049316000
   }
 }

@@ -1,0 +1,23 @@
+{
+  "taskId": "t16-cap_on_liability",
+  "model": "gpt-oss:20b",
+  "seconds": 0.7506772000000056,
+  "response": {
+    "model": "gpt-oss:20b",
+    "created_at": "2026-12-07T15:36:07.8654891Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"answer\":\"No\",\"quote\":\"NO_CLAUSE\"}",
+      "thinking": "We need to check if contract includes cap on liability or time limit for bringing claims. The contract text appears to be an addendum with litigation and bankruptcy clauses. No cap or time limit clause. So answer \"No\" and quote \"NO_CLAUSE\"."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 749686000,
+    "load_duration": 2721400,
+    "prompt_eval_count": 999,
+    "prompt_eval_cached_count": 994,
+    "prompt_eval_duration": 30230000,
+    "eval_count": 74,
+    "eval_duration": 689171000
+  }
+}
