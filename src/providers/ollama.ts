@@ -1,9 +1,10 @@
 // Local model through the Ollama HTTP API. No API cost.
 
+import { localOptions, parseTemperatureSetting } from "../runs.ts";
 import type { Completion, Provider } from "../types.ts";
 
 const BASE_URL = process.env.OLLAMA_HOST_URL ?? "http://127.0.0.1:11434";
-export const LOCAL_MODEL = process.env.LOCAL_MODEL ?? "huihui_ai/gpt-oss-abliterated:20b";
+export const LOCAL_MODEL = process.env.LOCAL_MODEL ?? "gpt-oss:20b";
 export const LOCAL_HARDWARE =
   process.env.LOCAL_HARDWARE ?? "Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM";
 
@@ -11,12 +12,9 @@ export const LOCAL_HARDWARE =
 export const NUM_CTX = 16_384;
 /** A task with no finished answer after this long is stopped and marked wrong. */
 export const TIME_LIMIT_SECONDS = 300;
-/** Temperature 0 unless LOCAL_TEMPERATURE says otherwise ("default" leaves it to the model). */
-const temperature = process.env.LOCAL_TEMPERATURE ?? "0";
-export const LOCAL_OPTIONS: Record<string, number> =
-  temperature === "default"
-    ? { num_ctx: NUM_CTX, seed: 7 }
-    : { num_ctx: NUM_CTX, temperature: Number(temperature), seed: 7 };
+/** Temperature 0 unless LOCAL_TEMPERATURE is "default", which leaves it to the model. See src/runs.ts. */
+export const LOCAL_TEMPERATURE = parseTemperatureSetting(process.env.LOCAL_TEMPERATURE);
+export const LOCAL_OPTIONS = localOptions(LOCAL_TEMPERATURE, NUM_CTX);
 
 interface ChatChunk {
   message?: { content?: string; thinking?: string };

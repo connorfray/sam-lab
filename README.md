@@ -136,6 +136,36 @@ Do not read 16 against Run 1's 13 as proof that asking for a quote makes this mo
 
 Raw model outputs for Run 2 are in [results/evidence/raw/](results/evidence/raw/), and the full numbers, including each quote, are in [results/evidence/results.json](results/evidence/results.json).
 
+## Second comparison: local model at its default temperature
+
+The headline runs above use temperature 0. This section is a secondary, clearly separate comparison: the same two runs, on the same local model, with the same 20 tasks, prompts, scoring rule, quote check, seed, context window and time limit. The one change is that no temperature is sent, so the model uses its own default.
+
+This option was written, tested and committed before any default temperature run was made. The code is [src/runs.ts](src/runs.ts) and its tests are in [test/runs.test.ts](test/runs.test.ts).
+
+- `$env:LOCAL_TEMPERATURE = "default"` selects it. Unset or `"0"` gives the headline setting. Any other value is refused with an error rather than guessed at.
+- Its results go to [results/default-temperature/](results/default-temperature/) and to the two blocks below. The headline results files and tables are never touched by it.
+- It runs the local model only. Claude has no temperature setting in this harness, so asking for Claude in this mode is refused.
+
+### Run 1 at default temperature
+
+The block below is rewritten by `npm run bench -- --provider local` when `LOCAL_TEMPERATURE` is `default`.
+
+<!-- default-temperature-results:start -->
+
+Not run yet.
+
+<!-- default-temperature-results:end -->
+
+### Run 2 at default temperature
+
+The block below is rewritten by `npm run bench -- --run evidence --provider local` when `LOCAL_TEMPERATURE` is `default`.
+
+<!-- default-temperature-evidence:start -->
+
+Not run yet.
+
+<!-- default-temperature-evidence:end -->
+
 ## Claude results pending
 
 The Claude provider is in [src/providers/anthropic.ts](src/providers/anthropic.ts). It has been type-checked but **never called**, because no API key was set on the machine when this was built and the spend had not been approved. No Claude numbers appear anywhere in this repository until that run happens.
@@ -272,8 +302,8 @@ Read the numbers with these in mind.
 
 ## Open choices
 
-- **Stock local model.** The local half used `huihui_ai/gpt-oss-abliterated:20b` because it was already installed and no new model was to be downloaded for this build. A cleaner comparison would rerun on the stock, unmodified `gpt-oss:20b`: `ollama pull gpt-oss:20b`, then `$env:LOCAL_MODEL = "gpt-oss:20b"; npm run bench -- --provider local`. That replaces the local results. Whether to do this is the owner's call.
-- **Local temperature.** The local run used temperature 0 for repeatability. That choice was made before the run. It may hurt this model: both no-answer failures in the results are the model looping in its reasoning, which is a known risk of temperature 0. As a single unscored check, one of those tasks (t16) was retried once at the model's own default temperature, and it finished with the answer that matches the label. That is one try on one task, not a result. To rerun the whole local half at the model's default temperature: `$env:LOCAL_TEMPERATURE = "default"; npm run bench -- --provider local`. That replaces the local results, and the README should then say which setting was used and why it changed.
+- **Stock local model.** The local half used `huihui_ai/gpt-oss-abliterated:20b` because it was already installed and no new model was to be downloaded for this build. The owner has decided to rerun both runs on the stock, unmodified `gpt-oss:20b` and to make those the headline local results. The code default is now `gpt-oss:20b`. Until those runs are in, the tables above still show the modified model.
+- **Local temperature.** The local run used temperature 0 for repeatability. That choice was made before the run. It may hurt this model: both no-answer failures in the results are the model looping in its reasoning, which is a known risk of temperature 0. As a single unscored check, one of those tasks (t16) was retried once at the model's own default temperature, and it finished with the answer that matches the label. That is one try on one task, not a result. The owner has decided to keep temperature 0 as the headline and to add one labelled run of each kind at the default temperature. See [Second comparison](#second-comparison-local-model-at-its-default-temperature).
 - **Claude model.** The default is `claude-opus-5-5`. A cheaper model can be set with `CLAUDE_MODEL`.
 
 ## Assumptions made while building
