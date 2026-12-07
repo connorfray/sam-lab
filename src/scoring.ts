@@ -18,6 +18,12 @@ export interface Verdict {
  * there is none.
  */
 export function extractAnswer(reply: string): string | null {
+  const object = extractReplyObject(reply);
+  return object ? (object.answer as string).trim() : null;
+}
+
+/** The whole JSON object that extractAnswer reads its answer from, or null. */
+export function extractReplyObject(reply: string): Record<string, unknown> | null {
   for (let start = reply.indexOf("{"); start !== -1; start = reply.indexOf("{", start + 1)) {
     let depth = 0;
     let inString = false;
@@ -37,7 +43,7 @@ export function extractAnswer(reply: string): string | null {
             const parsed: unknown = JSON.parse(reply.slice(start, i + 1));
             if (parsed !== null && typeof parsed === "object" && "answer" in parsed) {
               const answer = (parsed as { answer: unknown }).answer;
-              if (typeof answer === "string") return answer.trim();
+              if (typeof answer === "string") return parsed as Record<string, unknown>;
             }
           } catch {
             // Not valid JSON from this brace. Try the next one.

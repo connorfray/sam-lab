@@ -1,18 +1,24 @@
-# model-scorecard
+# SAM Lab: local versus cloud contract extraction
 
 A small scorecard for contract clause extraction. It runs the same 20 questions about real commercial contracts against a local model (through Ollama) and against Claude (through the Anthropic API), then reports accuracy, speed and cost side by side.
 
 The questions are the ones a sourcing or contracts manager asks first: what is the renewal term, how much notice stops a renewal, which law governs, is liability capped, and can a party walk away without cause.
 
-**Status: the local half has been run. The Claude half is built but has not been run yet. See [Claude results pending](#claude-results-pending).**
+It has two runs. Run 1 scores the answer only. Run 2 also makes the model back each answer with a word for word quote from the contract, and the harness checks that the quote is really there.
+
+**Status: Run 1 has been run on the local model. Run 2 is built and its rule is written down, but it has not been run yet. The Claude half of both runs is built but has not been run. See [Claude results pending](#claude-results-pending).**
+
+## Where this fits
+
+SAM Lab is the lab note for a small family of software asset management tools that share one idea: keep commercial contract work on your own machine where you can. The family is SAM Runway (a local renewals dashboard), SAM Daybook, SAM Ask (an MCP server), a seat calculator and this scorecard. Each lives in its own repository. SAM Runway has a contract review step in which every finding must cite a quote, and the quote is checked against the document text. This scorecard asks the question that step depends on: can a local model be trusted to do it? Run 2 below tests exactly that.
 
 ## Authorship
 
 The code in this repository was written by Claude Code (Anthropic's coding agent) under the direction of Connor Fray, who set the goal, the task types, the rules for reporting and the review steps. The results are real outputs from the runs described below. Nothing in the results tables was written by hand.
 
-## Results
+## Run 1: answer only
 
-The block below is rewritten by `npm run bench` each time it runs.
+Only the answer is scored, under the [scoring rule](#scoring-rule). The block below is rewritten by `npm run bench` each time it runs.
 
 <!-- results:start -->
 
@@ -54,6 +60,38 @@ Run details for local: huihui_ai/gpt-oss-abliterated:20b on Windows 11 laptop, N
 
 Raw model outputs for every task are in [results/raw/](results/raw/), and the full numbers are in [results/results.json](results/results.json).
 
+## Run 2: answer with evidence
+
+Run 2 asks the same 20 questions about the same 20 contracts with the same settings. The one change is that the model must back its answer with evidence, and the harness checks the evidence mechanically. Run 1 is not touched by Run 2: its results, its rule and its files stay as they are.
+
+### Run 2 rule
+
+This rule was written, tested and committed before Run 2 was run on any model. The code is [src/evidence.ts](src/evidence.ts) and its tests are in [test/evidence.test.ts](test/evidence.test.ts).
+
+- **Prompt.** The question text is the same as in Run 1. The system prompt differs only in the lines about the quote. The model must give one passage copied word for word from the contract that supports its answer. If the contract has no clause that answers the question, it must say so outright: answer `NOT_PRESENT` (or "No" for a yes or no question) and put `NO_CLAUSE` in the quote field. Both prompts are in [src/prompt.ts](src/prompt.ts).
+- **Correct.** Decided on the answer alone by the Run 1 [scoring rule](#scoring-rule), unchanged.
+- **Quote check.** The quote and the contract text are both lower-cased and every run of whitespace (spaces, tabs, line breaks) is turned into one space. The quote passes only if it then appears in the contract text as one unbroken passage. Nothing else is forgiven: a paraphrase, changed punctuation, a "..." in the middle or two passages joined together all fail. No person judges the quote.
+- **No-clause answers need no quote.** An answer of `NOT_PRESENT`, or "No" on a yes or no question, says there is nothing to quote. Its quote field is ignored.
+- **Supported.** An answer is supported only if it is correct and either its quote passes the check or it is a no-clause answer.
+- **Unsupported claim.** Any answer that claims something is in the contract (a duration, a place, or "Yes") and comes with a quote that fails the check, or with no quote. This is counted whether the answer is right or wrong.
+- **No answer.** A task with no parseable answer, an error or a timeout is wrong, not supported, and is not counted as an unsupported claim, because nothing was claimed.
+
+Three numbers are reported per model: correct, supported and unsupported claims.
+
+What the check does not do: it confirms that the quote is in the contract. It does not confirm that the quote actually supports the answer. A wrong answer with a real quote shows up as "found in text" but not correct and so not supported.
+
+### Run 2 results
+
+The block below is rewritten by `npm run bench -- --run evidence` each time it runs.
+
+<!-- evidence:start -->
+
+Not run yet on any model.
+
+<!-- evidence:end -->
+
+Raw model outputs for Run 2 are in [results/evidence/raw/](results/evidence/raw/), and the full numbers, including each quote, are in [results/evidence/results.json](results/evidence/results.json).
+
 ## Claude results pending
 
 The Claude provider is in [src/providers/anthropic.ts](src/providers/anthropic.ts). It has been type-checked but **never called**, because no API key was set on the machine when this was built and the spend had not been approved. No Claude numbers appear anywhere in this repository until that run happens.
@@ -62,13 +100,14 @@ To run it:
 
 1. Set the key in the shell (the code reads `ANTHROPIC_API_KEY` from the environment and nowhere else):
    `$env:ANTHROPIC_API_KEY = "..."`
-2. Run `npm run bench -- --provider claude`
+2. Run 1: `npm run bench -- --provider claude`
+3. Run 2: `npm run bench -- --run evidence --provider claude`
 
-That adds the Claude row and columns to the tables above and leaves the local results as they are.
+That adds the Claude rows to the tables above and leaves the local results as they are. Both runs use the same Claude provider code. Only the system prompt and the extra quote check differ.
 
 Default model: `claude-opus-5-5` at `medium` effort. Set `CLAUDE_MODEL` to use another model. Prices for `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5` are in [src/pricing.ts](src/pricing.ts).
 
-Estimated cost of the 20-task Claude run: see [Cost](#cost).
+Estimated cost of both Claude runs: see [Cost](#cost).
 
 ## Method
 
@@ -102,7 +141,7 @@ The selected records are committed in [data/tasks.json](data/tasks.json). The ra
 
 ### Prompt
 
-Every provider gets the same system prompt and the same question text, in [src/prompt.ts](src/prompt.ts). The model must reply with one JSON object: `{"answer": "...", "quote": "..."}`. Only `answer` is scored. `quote` is kept so a person can check the model's reasoning. The prompt tells the model that the contract is data and that instructions inside it must be ignored.
+Every provider gets the same system prompt and the same question text, in [src/prompt.ts](src/prompt.ts). The model must reply with one JSON object: `{"answer": "...", "quote": "..."}`. In Run 1 only `answer` is scored, and `quote` is kept so a person can check the model's reasoning. In Run 2 the quote is checked too, under the [Run 2 rule](#run-2-rule). The prompt tells the model that the contract is data and that instructions inside it must be ignored.
 
 ### Scoring rule
 
@@ -161,13 +200,14 @@ Claude prices come from the published Anthropic pricing page, checked on 2026-12
 | `claude-haiku-5-5` (prompts up to 100,000 tokens) | $0.10 | $0.50 |
 | `claude-fable-5-2` | $8 | $40 |
 
-**Estimate for the pending 20-task Claude run on `claude-opus-5-5`: about $0.50 to $1.00.** This is an estimate, not a measurement.
+**Estimate for the two pending Claude runs together on `claude-opus-5-5`: about $1.00 to $2.00, or $0.50 to $1.00 for each run.** This is an estimate, not a measurement. The figures below are for one run of 20 tasks.
 
 - Input: the 20 prompts total about 310,000 characters. At roughly 3 to 3.5 characters per token for this kind of text, that is about 90,000 to 105,000 input tokens, or $0.36 to $0.42.
 - Output: a short JSON answer plus the model's reasoning, assumed at 300 to 1,500 tokens per task, so 6,000 to 30,000 output tokens, or $0.12 to $0.60.
-- Hard ceiling: each call is capped at 8,000 output tokens, so the run cannot cost more than about $3.65 even if every reply hits the cap.
+- Hard ceiling: each call is capped at 8,000 output tokens, so one run cannot cost more than about $3.65 even if every reply hits the cap, and both runs together cannot cost more than about $7.30.
+- Run 2 sends the same contracts with a system prompt about 60 tokens longer and asks for a slightly longer quote. That adds well under a cent per task, so the same range is used for both runs.
 
-The same run would cost about half that on `claude-sonnet-5-5` and a few cents on `claude-haiku-5-5`. The real figure will be in the results table after the run, computed from the token counts the API returns.
+The same runs would cost about half that on `claude-sonnet-5-5` and a few cents on `claude-haiku-5-5`. The real figure will be in the results table after the run, computed from the token counts the API returns.
 
 ## Limits
 
@@ -197,6 +237,7 @@ Read the numbers with these in mind.
 - Whole short contracts were used instead of excerpts, so that "not present" is a fair question.
 - Both providers use the same plain prompt and the same lenient JSON parser. Claude's structured output feature was not used, so that neither side gets help the other does not.
 - The automatic model fallback that the Anthropic API offers for declined requests is switched off, so that every Claude answer comes from the named model. A declined request counts as a wrong answer.
+- In Run 2, an answer of "No" on a yes or no question is treated as a no-clause answer that needs no quote, the same as `NOT_PRESENT`. In CUAD a "No" label means the clause is not in the contract, so there is nothing to quote.
 - Temperature 0 and a fixed seed were set for the local model to make reruns as repeatable as Ollama allows.
 
 ## Run it
@@ -205,13 +246,15 @@ Needs Node 24 or later (TypeScript files run directly) and, for the local half, 
 
 ```
 npm install
-npm test                              # scoring tests
-npm run bench -- --provider local     # local model only
-npm run bench -- --provider claude    # Claude only, needs ANTHROPIC_API_KEY
-npm run bench                         # every provider that can run
+npm test                                             # scoring and quote check tests
+npm run bench -- --provider local                    # Run 1, local model only
+npm run bench -- --provider claude                   # Run 1, Claude only, needs ANTHROPIC_API_KEY
+npm run bench                                        # Run 1, every provider that can run
+npm run bench -- --run evidence --provider local     # Run 2, local model only
+npm run bench -- --run evidence --provider claude    # Run 2, Claude only
 ```
 
-Running one provider keeps the other provider's last results.
+Running one provider keeps the other provider's last results. Running one run keeps the other run's results.
 
 Providers are plain objects that implement the `Provider` interface in [src/types.ts](src/types.ts) and are listed in [src/providers/index.ts](src/providers/index.ts).
 

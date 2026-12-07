@@ -57,6 +57,11 @@ export interface TaskResult {
   outputTokens: number;
   costUsd: number | null;
   error?: string;
+  // Run 2 (answer with evidence) only.
+  quote?: string | null;
+  quoteStatus?: "found" | "not_found" | "missing" | "not_needed" | "no_answer";
+  supported?: boolean;
+  unsupportedClaim?: boolean;
 }
 
 export interface ProviderRun {

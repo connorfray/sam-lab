@@ -1,25 +1,31 @@
-// npm run bench                        run every provider that can run
-// npm run bench -- --provider local    run one provider
+// npm run bench                                   Run 1 (answer only), every provider that can run
+// npm run bench -- --provider local               Run 1, one provider
+// npm run bench -- --run evidence --provider local   Run 2 (answer with evidence), one provider
 //
-// Writes results/raw/<provider>/<task>.json, results/results.json and
-// results/results.md, and refreshes the results block in README.md.
+// Run 1 writes results/raw/<provider>/<task>.json, results/results.json and
+// results/results.md. Run 2 writes the same files under results/evidence/.
+// Each run refreshes its own block in README.md and leaves the other alone.
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { buildUserPrompt, SYSTEM_PROMPT } from "./prompt.ts";
+import { extractQuote, scoreEvidence } from "./evidence.ts";
+import { buildUserPrompt, EVIDENCE_SYSTEM_PROMPT, SYSTEM_PROMPT } from "./prompt.ts";
 import { PROVIDER_SETTINGS, PROVIDERS } from "./providers/index.ts";
-import { renderMarkdown, summarise } from "./report.ts";
+import { renderEvidenceMarkdown, renderMarkdown, summarise } from "./report.ts";
 import { extractAnswer, score } from "./scoring.ts";
 import type { Provider, ProviderRun, ResultsFile, Task, TaskResult } from "./types.ts";
 
-const RESULTS_JSON = "results/results.json";
-const RESULTS_MD = "results/results.md";
 const README = "README.md";
-const START = "<!-- results:start -->";
-const END = "<!-- results:end -->";
 
-async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderRun> {
-  const rawDir = `results/raw/${provider.id}`;
+type RunKind = "answer" | "evidence";
+
+const RUNS: Record<RunKind, { dir: string; start: string; end: string; system: string; title: string }> = {
+  answer: { dir: "results", start: "<!-- results:start -->", end: "<!-- results:end -->", system: SYSTEM_PROMPT, title: "Run 1: answer only" },
+  evidence: { dir: "results/evidence", start: "<!-- evidence:start -->", end: "<!-- evidence:end -->", system: EVIDENCE_SYSTEM_PROMPT, title: "Run 2: answer with evidence" },
+};
+
+async function runProvider(provider: Provider, tasks: Task[], kind: RunKind): Promise<ProviderRun> {
+  const rawDir = `${RUNS[kind].dir}/raw/${provider.id}`;
   rmSync(rawDir, { recursive: true, force: true });
   mkdirSync(rawDir, { recursive: true });
 
@@ -34,7 +40,7 @@ async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderR
     const t0 = performance.now();
     let result: TaskResult;
     try {
-      const completion = await provider.complete(SYSTEM_PROMPT, buildUserPrompt(task));
+      const completion = await provider.complete(RUNS[kind].system, buildUserPrompt(task));
       const seconds = (performance.now() - t0) / 1000;
       const answer = extractAnswer(completion.text);
       const verdict = score(task.answerType, task.expected, answer);
@@ -44,6 +50,10 @@ async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderR
         inputTokens: completion.inputTokens, outputTokens: completion.outputTokens,
         costUsd: provider.cost(completion.inputTokens, completion.outputTokens),
       };
+      if (kind === "evidence") {
+        const quote = extractQuote(completion.text);
+        Object.assign(result, { quote }, scoreEvidence(task.answerType, answer, quote, task.text, verdict.correct));
+      }
       writeFileSync(`${rawDir}/${task.id}.json`, JSON.stringify({ taskId: task.id, model: provider.model, seconds, response: completion.raw }, null, 2) + "\n");
     } catch (err) {
       // A failed call counts as an incorrect answer. It is never dropped.
@@ -53,12 +63,13 @@ async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderR
         correct: false, reason: "provider error", seconds: (performance.now() - t0) / 1000,
         inputTokens: 0, outputTokens: 0, costUsd: provider.cost(0, 0), error: message,
       };
+      if (kind === "evidence") Object.assign(result, { quote: null }, scoreEvidence(task.answerType, null, null, task.text, false));
       writeFileSync(`${rawDir}/${task.id}.json`, JSON.stringify({ taskId: task.id, model: provider.model, error: message }, null, 2) + "\n");
     }
     results.push(result);
     process.stdout.write(
       `[${provider.id}] ${task.id} ${result.correct ? "correct" : "WRONG  "} ${result.seconds.toFixed(1)}s ` +
-        `answer=${JSON.stringify(result.answer)} expected=${JSON.stringify(task.expected)}${result.error ? ` error=${result.error}` : ""}\n`,
+        `answer=${JSON.stringify(result.answer)} expected=${JSON.stringify(task.expected)}${result.quoteStatus ? ` quote=${result.quoteStatus}` : ""}${result.error ? ` error=${result.error}` : ""}\n`,
     );
   }
   return {
@@ -69,7 +80,13 @@ async function runProvider(provider: Provider, tasks: Task[]): Promise<ProviderR
 }
 
 async function main(): Promise<void> {
-  const { values } = parseArgs({ options: { provider: { type: "string", multiple: true } } });
+  const { values } = parseArgs({ options: { provider: { type: "string", multiple: true }, run: { type: "string", default: "answer" } } });
+  if (values.run !== "answer" && values.run !== "evidence") throw new Error(`Unknown run "${values.run}". Known: answer, evidence`);
+  const kind: RunKind = values.run;
+  const { dir, start: START, end: END, title } = RUNS[kind];
+  const RESULTS_JSON = `${dir}/results.json`;
+  const RESULTS_MD = `${dir}/results.md`;
+  console.log(title);
   const tasks = JSON.parse(readFileSync("data/tasks.json", "utf8")) as Task[];
 
   const wanted = values.provider;
@@ -80,7 +97,7 @@ async function main(): Promise<void> {
   }
   const selected = wanted ? PROVIDERS.filter((p) => wanted.includes(p.id)) : PROVIDERS;
 
-  mkdirSync("results", { recursive: true });
+  mkdirSync(dir, { recursive: true });
   // Keep earlier runs from providers that are not being rerun now.
   const results: ResultsFile = existsSync(RESULTS_JSON)
     ? (JSON.parse(readFileSync(RESULTS_JSON, "utf8")) as ResultsFile)
@@ -96,15 +113,19 @@ async function main(): Promise<void> {
       if (wanted) failed = true;
       continue;
     }
-    const run = await runProvider(provider, tasks);
+    const run = await runProvider(provider, tasks, kind);
     results.runs[provider.id] = run;
     const s = summarise(run);
-    console.log(`[${provider.id}] ${s.correct} of ${s.total} correct, ${s.totalSeconds.toFixed(1)}s total, ${s.errors} errors`);
+    console.log(
+      `[${provider.id}] ${s.correct} of ${s.total} correct, ` +
+        (kind === "evidence" ? `${s.supported} supported, ${s.unsupportedClaims} unsupported claims, ` : "") +
+        `${s.totalSeconds.toFixed(1)}s total, ${s.errors} errors`,
+    );
   }
 
   writeFileSync(RESULTS_JSON, JSON.stringify(results, null, 2) + "\n");
-  const markdown = renderMarkdown(results, tasks, PROVIDERS);
-  writeFileSync(RESULTS_MD, `# Results\n\nGenerated by \`npm run bench\`. Do not edit by hand.\n\n${markdown}`);
+  const markdown = (kind === "evidence" ? renderEvidenceMarkdown : renderMarkdown)(results, tasks, PROVIDERS);
+  writeFileSync(RESULTS_MD, `# ${title}\n\nGenerated by \`npm run bench\`. Do not edit by hand.\n\n${markdown}`);
   if (existsSync(README)) {
     const readme = readFileSync(README, "utf8");
     const a = readme.indexOf(START);
