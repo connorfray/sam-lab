@@ -290,7 +290,7 @@ Read the numbers with these in mind.
 - **Small sample.** 20 tasks. One task is 5 percentage points. Differences of two or three tasks are not meaningful.
 - **Single run.** Each task was run once per model in each published run. Run 1 and Run 2 are one run each. There is no proper measure of run-to-run variation, and the discarded attempts show that some exists.
 - **Mains power matters.** Local timings are from the laptop on mains power. On battery the same tasks took about three times as long.
-- **One local model.** The local result says something about one 20B model on one laptop, not about local models in general.
+- **One local model.** The local result says something about one 20B model on one laptop, not about local models in general. A plan to test other models that fit this laptop, under the same rules, is in [docs/model-shortlist-plan.md](docs/model-shortlist-plan.md). None of it has been run.
 - **Modified local model.** The local model is a community-modified ("abliterated") build of gpt-oss 20b from the public Ollama library, not the stock release. Its accuracy may differ from the stock model. See [Open choices](#open-choices).
 - **Short contracts only.** Contracts over 30,000 characters were excluded so they fit the local context window. Long contracts are harder and are where a large context window matters most, so this sample probably flatters the local model.
 - **Labels are not perfect.** CUAD labels are treated as the truth. Where a label is arguable, a model can be marked wrong for a defensible answer. No label was changed after seeing outputs.
