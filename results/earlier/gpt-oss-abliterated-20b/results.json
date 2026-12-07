@@ -1,0 +1,261 @@
+{
+  "taskCount": 20,
+  "runs": {
+    "local": {
+      "provider": "local",
+      "model": "huihui_ai/gpt-oss-abliterated:20b",
+      "hardware": "Windows 11 laptop, NVIDIA RTX 5080 Laptop GPU (16 GB VRAM), 32 GB RAM",
+      "startedAt": "2026-12-06T20:17:54.071Z",
+      "finishedAt": "2026-12-06T20:25:14.574Z",
+      "settings": {
+        "num_ctx": 16384,
+        "temperature": 0,
+        "seed": 7,
+        "thinking": "model default",
+        "time_limit_seconds": 300
+      },
+      "tasks": [
+        {
+          "taskId": "t01-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 1 year",
+          "answer": "1 year",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 30.7436379,
+          "inputTokens": 5828,
+          "outputTokens": 3068,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t02-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 1 year",
+          "answer": "1 year",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 3.8122753999999985,
+          "inputTokens": 930,
+          "outputTokens": 387,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t03-renewal_term",
+          "category": "renewal_term",
+          "expected": "successive 10 years",
+          "answer": "10 years",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 5.2659038,
+          "inputTokens": 4583,
+          "outputTokens": 529,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t04-renewal_term",
+          "category": "renewal_term",
+          "expected": null,
+          "answer": null,
+          "correct": false,
+          "reason": "no parseable JSON answer",
+          "seconds": 141.9970509,
+          "inputTokens": 2270,
+          "outputTokens": 14114,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t05-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 3.1278081999999996,
+          "inputTokens": 1890,
+          "outputTokens": 290,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t06-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 2.319935999999987,
+          "inputTokens": 3861,
+          "outputTokens": 205,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t07-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": "90 days",
+          "answer": "90 days",
+          "correct": true,
+          "reason": "duration matches label",
+          "seconds": 2.651057700000005,
+          "inputTokens": 2438,
+          "outputTokens": 252,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t08-notice_to_terminate_renewal",
+          "category": "notice_to_terminate_renewal",
+          "expected": null,
+          "answer": "120 days",
+          "correct": false,
+          "reason": "label says not present, model gave a value",
+          "seconds": 5.338021200000018,
+          "inputTokens": 4028,
+          "outputTokens": 517,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t09-governing_law",
+          "category": "governing_law",
+          "expected": "Nevada",
+          "answer": "Nevada",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 1.7089018999999972,
+          "inputTokens": 3994,
+          "outputTokens": 157,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t10-governing_law",
+          "category": "governing_law",
+          "expected": "Maryland",
+          "answer": "Maryland",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 1.8705615999999863,
+          "inputTokens": 4564,
+          "outputTokens": 174,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t11-governing_law",
+          "category": "governing_law",
+          "expected": "Ontario, Canada",
+          "answer": "Ontario",
+          "correct": true,
+          "reason": "jurisdiction matches label",
+          "seconds": 2.7005543999999935,
+          "inputTokens": 3412,
+          "outputTokens": 265,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t12-governing_law",
+          "category": "governing_law",
+          "expected": null,
+          "answer": "Florida",
+          "correct": false,
+          "reason": "label says not present, model gave a value",
+          "seconds": 9.347354699999997,
+          "inputTokens": 3733,
+          "outputTokens": 919,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t13-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "Yes",
+          "answer": "No",
+          "correct": false,
+          "reason": "label is Yes",
+          "seconds": 15.609888000000007,
+          "inputTokens": 6061,
+          "outputTokens": 1489,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t14-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 16.61836480000001,
+          "inputTokens": 2596,
+          "outputTokens": 1658,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t15-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "No",
+          "answer": "Yes",
+          "correct": false,
+          "reason": "label is No",
+          "seconds": 12.298449499999988,
+          "inputTokens": 1099,
+          "outputTokens": 1248,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t16-cap_on_liability",
+          "category": "cap_on_liability",
+          "expected": "No",
+          "answer": null,
+          "correct": false,
+          "reason": "no parseable JSON answer",
+          "seconds": 155.82214499999998,
+          "inputTokens": 925,
+          "outputTokens": 15459,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t17-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 2.9186042000000016,
+          "inputTokens": 2404,
+          "outputTokens": 265,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t18-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "Yes",
+          "answer": "Yes",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 6.150438000000023,
+          "inputTokens": 4954,
+          "outputTokens": 596,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t19-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "No",
+          "answer": "Yes",
+          "correct": false,
+          "reason": "label is No",
+          "seconds": 9.451380000000004,
+          "inputTokens": 4918,
+          "outputTokens": 898,
+          "costUsd": 0
+        },
+        {
+          "taskId": "t20-termination_for_convenience",
+          "category": "termination_for_convenience",
+          "expected": "No",
+          "answer": "No",
+          "correct": true,
+          "reason": "yes/no matches label",
+          "seconds": 10.72854330000002,
+          "inputTokens": 1044,
+          "outputTokens": 1110,
+          "costUsd": 0
+        }
+      ]
+    }
+  }
+}

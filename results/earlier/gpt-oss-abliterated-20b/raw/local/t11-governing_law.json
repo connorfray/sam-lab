@@ -1,0 +1,23 @@
+{
+  "taskId": "t11-governing_law",
+  "model": "huihui_ai/gpt-oss-abliterated:20b",
+  "seconds": 2.7005543999999935,
+  "response": {
+    "model": "huihui_ai/gpt-oss-abliterated:20b",
+    "created_at": "2026-12-06T20:21:15.6194112Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"answer\":\"Ontario\",\"quote\":\"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\"}",
+      "thinking": "We need to find which state's or country's law governs the interpretation of this contract. The contract says: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So the answer is \"Ontario\" (province of Ontario, Canada). The question: \"Which state's or country's law governs the interpretation of this contract? Answer with the name only, such as \"Texas\" or \"England\". If the contract does not say, answer \"NOT_PRESENT\".\"\n\nThus answer: \"Ontario\". Provide JSON: {\"answer\":\"Ontario\",\"quote\":\"...\"} The quote should be the shortest passage that supports the answer. The relevant passage: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" So quote: \"13.15Law and Jurisdiction. This Agreement shall be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.\" That is the shortest passage. Provide JSON."
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2699727900,
+    "load_duration": 3765800,
+    "prompt_eval_count": 3412,
+    "prompt_eval_cached_count": 3407,
+    "prompt_eval_duration": 27401000,
+    "eval_count": 265,
+    "eval_duration": 2591074000
+  }
+}
